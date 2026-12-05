@@ -399,14 +399,14 @@ footer .links a.primary:hover{background:var(--ink);border-color:var(--ink);tran
 <section class="numbers">
   <div class="wrap"><div class="mono hint">A few numbers</div></div>
   <div class="row"><div class="lane" id="numlane">
-    <div class="num"><div class="v"><span data-count="236">0</span><small>%</small></div><div class="l">of quota during ramp</div></div>
-    <div class="num"><div class="v"><span data-count="140">0</span><small>%</small></div><div class="l">sustained average since</div></div>
-    <div class="num"><div class="v"><small>$</small><span data-count="364">0</span><small>K</small></div><div class="l">net new revenue sourced</div></div>
-    <div class="num"><div class="v"><span data-count="5">0</span><small>yrs</small></div><div class="l">customer-facing technical work</div></div>
-    <div class="num"><div class="v"><span data-count="200">0</span><small>+</small></div><div class="l">open mic performances</div></div>
-    <div class="num"><div class="v"><span data-count="5">0</span><small>×</small></div><div class="l">Yorkshire captain</div></div>
-    <div class="num"><div class="v"><span data-count="2">0</span></div><div class="l">national badminton medals</div></div>
-    <div class="num"><div class="v"><span data-count="5272">0</span></div><div class="l">people reading along on LinkedIn</div></div>
+    <div class="num"><div class="v"><span data-count="236">236</span><small>%</small></div><div class="l">of quota during ramp</div></div>
+    <div class="num"><div class="v"><span data-count="140">140</span><small>%</small></div><div class="l">sustained average since</div></div>
+    <div class="num"><div class="v"><small>$</small><span data-count="364">364</span><small>K</small></div><div class="l">net new revenue sourced</div></div>
+    <div class="num"><div class="v"><span data-count="5">5</span><small>yrs</small></div><div class="l">customer-facing technical work</div></div>
+    <div class="num"><div class="v"><span data-count="200">200</span><small>+</small></div><div class="l">open mic performances</div></div>
+    <div class="num"><div class="v"><span data-count="5">5</span><small>×</small></div><div class="l">Yorkshire captain</div></div>
+    <div class="num"><div class="v"><span data-count="2">2</span></div><div class="l">national badminton medals</div></div>
+    <div class="num"><div class="v"><span data-count="5272">5,272</span></div><div class="l">people reading along on LinkedIn</div></div>
     </div></div>
 </section>
 
@@ -422,7 +422,7 @@ footer .links a.primary:hover{background:var(--ink);border-color:var(--ink);tran
       <div class="tile t-time"><div class="logo">Webex</div><div class="shot"><img src="images/webex.jpg" alt="Webex logo"></div><div><div class="yr">2024</div><h4>Technical marketing engineer</h4><p>Video guides that made a product easier to explain and sell.</p></div></div>
       <div class="tile t-time"><div class="logo">Cisco Meraki</div><div class="shot"><img src="images/cisco-meraki.jpg" alt="Meraki social video tiles for UK schools"></div><div><div class="yr">2025</div><h4>Solutions engineer</h4><p>Demos and sizing for schools across the UK and Ireland.</p></div></div>
       <div class="tile t-time dark"><div class="logo">Grafana Labs</div><div class="shot"><img src="images/grafana-labs.jpg" alt="Grafana logo"></div><div><div class="yr">2025</div><h4>Observability advocate</h4><p>SRE and DevOps teams across the UK, Ireland and South Africa.</p></div></div>
-      <div class="tile t-time" style="border-style:dashed;background:transparent"><div class="logo">Next</div><div class="shot"><img src="images/next.gif" alt="Loading, still iterating"></div><div><div class="yr">?</div><h4>Still iterating.</h4><p>Started messy. Getting less so.</p></div></div>
+      <div class="tile t-time" style="border-style:dashed;background:transparent"><div class="logo">Next</div><div class="shot"><img src="images/next.gif" alt="Loading, still iterating"></div><div><div class="yr">?</div><h4>What comes next.</h4></div></div>
     </div>
   </div>
 </section>
@@ -621,7 +621,7 @@ setTimeout(()=>{$('#headline').classList.remove('messy');chars.forEach((c,i)=>{c
 
 /* marquee */
 (function(){
-  const words=["observability","storytelling","TEDx","badminton","acoustic folk","trail running","tennis","calisthenics","start messy","iterate","London"];
+  const words=["observability","storytelling","TEDx","badminton","acoustic folk","trail running","tennis","calisthenics","London"];
   const html=words.map(w=>`<span>${w}</span><i>✦</i>`).join('');
   $('#marq').innerHTML=html+html;
 })();
@@ -691,7 +691,7 @@ $$('.rv,[data-count]').forEach(el=>io.observe(el));
 /* numbers marquee: duplicate the lane so the loop is seamless */
 (function(){
   const lane=$('#numlane');
-  if(lane){lane.innerHTML+=lane.innerHTML;$$('#numlane [data-count]').forEach(el=>io.observe(el));}
+  if(lane){lane.innerHTML+='<div aria-hidden="true" style="display:contents">'+lane.innerHTML+'</div>';$$('#numlane [data-count]').forEach(el=>io.observe(el));}
 })();
 
 /* pinned horizontal sections */
