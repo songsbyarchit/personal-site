@@ -111,7 +111,6 @@ nav .links a:hover{color:var(--rust);}
 .t-story{background:var(--rust);color:var(--paper);}
 .t-coach{background:var(--teal);color:var(--paper);cursor:pointer;}
 .t-music{background:var(--ochre);color:var(--ink);cursor:pointer;}
-.t-move{background:var(--sage);color:var(--ink);}
 .tile a.more{font-size:.85rem;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;}
 
 /* obs chart */
@@ -362,14 +361,6 @@ footer .links a.primary:hover{background:var(--ink);border-color:var(--ink);tran
         <div><h3>Just me and an acoustic guitar.</h3><p class="tag">Contemporary folk, covers and originals. 200+ open mics. <span class="tap">Tap to strum.</span></p></div>
       </div>
 
-      <div class="tile t-move">
-        <svg class="art" viewBox="0 0 470 560" aria-hidden="true">
-          <g fill="none" stroke="#231f1b" stroke-width="1.2" opacity=".22" id="trail"></g>
-          <path d="M20 520 C 120 420 80 330 200 300 S 330 170 450 60" fill="none" stroke="#231f1b" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round"/>
-        </svg>
-        <div class="mono">05 · Movement</div>
-        <div><h3>Woodland trails, rhythmic footsteps.</h3><p class="tag">Running, calisthenics, and currently a lot of tennis.</p></div>
-      </div>
 
     </div>
   </div>
@@ -612,9 +603,6 @@ setTimeout(()=>{$('#headline').classList.remove('messy');chars.forEach((c,i)=>{c
     d+=`<path d="${p}" fill="none" stroke="#b9ab94" stroke-width="${k%4?0.8:1.4}"/>`;
   }
   g.innerHTML=d;
-  const t=$('#trail');let e='';
-  for(let r=1;r<10;r++)e+=`<ellipse cx="330" cy="200" rx="${r*34}" ry="${r*24}" transform="rotate(${r*4} 330 200)"/>`;
-  t.innerHTML=e;
   const grid=$('.chart .grid');let gl='';
   for(let y=60;y<560;y+=50)gl+=`<line x1="0" x2="470" y1="${y}" y2="${y}"/>`;
   grid.innerHTML=gl;
