@@ -161,7 +161,8 @@ footer .meta-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px
 footer .disclaimer{margin:0;}
 footer .meta .loc{font-weight:400;color:inherit;gap:6px;}
 footer .meta .loc svg{width:15px;height:15px;color:var(--blush);}
-@media (max-width:560px){footer .meta,footer .meta-end{align-items:flex-start;text-align:left;}footer .disclaimer{order:1;}}
+/* meta wraps under the links below ~875px; stack it left-aligned instead of hugging the right of its own box */
+@media (max-width:900px){footer{flex-direction:column;align-items:flex-start;}footer .meta,footer .meta-end{align-items:flex-start;text-align:left;}footer .disclaimer{order:1;}}
 
 
 #nl-badge-frame{display:none !important;}
