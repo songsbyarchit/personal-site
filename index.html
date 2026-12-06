@@ -161,8 +161,7 @@ footer .meta-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px
 footer .disclaimer{margin:0;}
 footer .meta .loc{font-weight:400;color:inherit;gap:6px;}
 footer .meta .loc svg{width:15px;height:15px;color:var(--blush);}
-/* meta wraps under the links below ~875px; stack it left-aligned instead of hugging the right of its own box */
-@media (max-width:900px){footer{flex-direction:column;align-items:flex-start;}footer .meta,footer .meta-end{align-items:flex-start;text-align:left;}footer .disclaimer{order:1;}}
+@media (max-width:560px){footer .meta,footer .meta-end{align-items:flex-start;text-align:left;}footer .disclaimer{order:1;}}
 
 
 #nl-badge-frame{display:none !important;}
@@ -229,6 +228,7 @@ footer .meta .loc svg{width:15px;height:15px;color:var(--blush);}
   <header><h2>Experience</h2></header>
   <div class="body">
     <ol class="rows">
+      <li><div class="yr">2027</div><div><h4>Account executive <span>· Bending Spoons</span></h4><p>I start at the Milan office in January 2027.</p></div></li>
       <li><div class="yr">2025</div><div><h4>Observability advocate <span>· Grafana Labs</span></h4><p>I work with SRE and DevOps teams in the UK, Ireland and South Africa.</p></div><div class="shot"><img src="images/grafana-labs.jpg" alt="Grafana logo" loading="lazy"></div></li>
       <li><div class="yr">2025</div><div><h4>Solutions engineer <span>· Cisco Meraki</span></h4><p>I gave product demos and sized networks for schools in the UK and Ireland.</p></div><div class="shot"><img src="images/cisco-meraki.jpg" alt="Meraki video posts for UK schools" loading="lazy"></div></li>
       <li><div class="yr">2024</div><div><h4>Technical marketing engineer <span>· Webex</span></h4><p>I made video guides to help teams explain and sell the product.</p></div><div class="shot"><img src="images/webex.jpg" alt="Webex logo" loading="lazy"></div></li>
