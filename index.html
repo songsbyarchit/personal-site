@@ -143,11 +143,10 @@ main section + section{border-top:1px solid var(--rule);}
 .habit .ink{stroke:var(--fg);}
 .habit .inkfill{fill:var(--fg);}
 .scribble{stroke-dasharray:1;stroke-dashoffset:0;}
-.score{display:flex;gap:5px;flex-wrap:wrap;align-content:center;height:120px;cursor:pointer;}
-.score span{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:.85rem;transition:all .3s;}
-.score .L{background:var(--rule);color:var(--muted);}
-.score .W{background:var(--teal);color:var(--bg);}
-.score.data .L{background:var(--accent);color:var(--bg);font-size:.5rem;}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;height:120px;}
+.score div{border-radius:6px;background:var(--rule);padding:8px 10px;}
+.score b{display:block;font-size:1.05rem;font-weight:600;color:var(--fg);}
+.score small{font-size:.68rem;color:var(--muted);line-height:1.15;display:block;}
 
 /* footer */
 footer{padding:80px 0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px;}
@@ -327,11 +326,12 @@ footer .meta .loc svg{width:15px;height:15px;color:var(--blush);}
       <p>I start with a rough version, then improve it.</p>
     </div>
     <div class="habit">
-      <div class="score" id="score" title="tap">
-        <span class="L">L</span><span class="L">L</span><span class="W">W</span><span class="L">L</span><span class="L">L</span>
-        <span class="L">L</span><span class="W">W</span><span class="L">L</span><span class="W">W</span><span class="W">W</span>
+      <div class="score">
+        <div><b>236%</b><small>quota in ramp-up</small></div>
+        <div><b>$364K</b><small>revenue sourced</small></div>
+        <div><b>200+</b><small>open mics</small></div>
       </div>
-      <p>I learn from each loss.<small class="legend">W is a win. L is a loss. Tap to change.</small></p>
+      <p>I learn from each loss.<small class="legend">The numbers above came after the losses.</small></p>
     </div>
     <div class="habit">
       <svg viewBox="0 0 200 170" aria-hidden="true"><g><path d="M100 30 A55 55 0 1 1 45 85" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><path d="M45 85 l-10 -14 M45 85 l14 -8" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/></g><text class="inkfill" x="100" y="92" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="18">teach · learn</text></svg>
@@ -376,12 +376,6 @@ footer .meta .loc svg{width:15px;height:15px;color:var(--blush);}
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const onActivate=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn.call(el,e);}});};
-
-/* score: losses become data */
-$('#score').addEventListener('click',function(){
-  this.classList.toggle('data');
-  this.querySelectorAll('.L').forEach(s=>s.textContent=this.classList.contains('data')?'DATA':'L');
-});
 
 /* TEDx facade */
 onActivate($('#video'),function(){
