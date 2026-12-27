@@ -37,7 +37,11 @@
 <main>
   <article class="text">
     <h1>Travel</h1>
-    <p>I am not one for taking photos, and not a fan of posting a lot of pics on the internet, so I write a line about each place instead. Tap a pin to jump to its line, or a place to find it on the map.</p>
+    <p>I am not one for taking photos, and not a fan of posting a lot of pics on the internet, so I write a line about each place instead. Tap a pin for a couple of words, and tap those for the full line.</p>
+    <div class="map-card">
+      <p id="card" aria-live="polite">Tap a pin</p>
+      <button id="whole" type="button" hidden>Whole map</button>
+    </div>
     <div id="map" role="region" aria-label="Map of places"></div>
     <p class="places"><a href="#map" data-place="1">Sheffield</a> is where I grew up.</p>
     <p class="places"><a href="#map" data-place="2">London</a> was home until December 2026.</p>
@@ -60,7 +64,7 @@
     <p class="places"><a href="#map" data-place="17">Łódź</a> was October, for my <a href="/tedx">TEDx talk</a>, and it means boat city, or strictly speaking just <em>boat</em>. I loved the city vibe too. I didn't explore much, but it had cool architecture and straightforward people.</p>
     <p class="places"><a href="#map" data-place="18">Warsaw</a> was the same trip. With time to kill before my flight I flâneured, mainly fridge magnet hunting.</p>
     <p class="places"><a href="#map" data-place="19">Dublin</a> and <a href="#map" data-place="20">Birr</a> were September, and I stayed at Kinnitty Castle for the wedding of a friend I've known, and who's given me lifts to badminton, since I was 17. It was very full circle, all of us growing up together, and it made me very aware of time zipping by.</p>
-    <p class="places"><a href="#map" data-place="21">Amritsar</a> was August, on the way to Karnal.</p>
+    <p class="places"><a href="#map" data-place="21">Amritsar</a> was August, on the way to Karnal. I went to the Wagah border, where there was a poor turnout from Pakistan. The Golden Temple was pretty special, but it was long queues for not much, and a squeeze in the actual middle temple bit.</p>
     <p class="places"><a href="#map" data-place="22">Snowdonia</a> was July with the same people as the Langdale motorhome, in a bigger place, an Airbnb with a hot tub, with our newfound internet business money. It was a very full circle moment, and we lived up to <a href="/books#die-with-zero"><em>Die With Zero</em></a>.</p>
     <p class="places"><a href="#map" data-place="23">Conwy</a> was the same trip.</p>
     <p class="places"><a href="#map" data-place="24">Marbella</a> was May, along with Málaga, and I went with <a href="https://www.linkedin.com/in/hugoares/" target="_blank" rel="noopener">Hugo</a>. It was entrepreneurship chats and lots of slightly too competitive padel.</p>
@@ -89,46 +93,47 @@
 <script src="/assets/leaflet.js"></script>
 <script>
 (function () {
+  /* place, year, a couple of words, latitude, longitude; same order as the lines above */
   var places = [
-    ["Sheffield", "Where I grew up.", 53.3811, -1.4701],
-    ["London", "Home until December 2026.", 51.5074, -0.1278],
-    ["Las Vegas", "29 November to 2 December 2026, AWS re:Invent.", 36.1699, -115.1398],
-    ["Vienna", "August to September 2026, GrafanaFest.", 48.2082, 16.3738],
-    ["Verona", "July 2026.", 45.4384, 10.9916],
-    ["Málaga", "June 2026, spiritual event.", 36.7213, -4.4214],
-    ["Trento", "May 2026.", 46.0679, 11.1211],
-    ["Venice", "August 2025.", 45.4408, 12.3155],
-    ["Padua", "August 2025, hosted by Federico.", 45.4064, 11.8768],
-    ["Washington DC", "August 2025.", 38.9072, -77.0369],
-    ["Langkawi", "March 2025.", 6.35, 99.8],
-    ["Kuala Lumpur", "March 2025.", 3.139, 101.6869],
-    ["Penang", "March 2025.", 5.4141, 100.3288],
-    ["Phuket", "March 2025.", 7.8804, 98.3923],
-    ["Amsterdam", "February 2025, Cisco Live.", 52.3676, 4.9041],
-    ["Piana Calzata", "November 2024, about two weeks.", 38.0042, 13.9022],
-    ["Łódź", "October 2024, TEDxUniversity of Łódź.", 51.7592, 19.456],
-    ["Warsaw", "October 2024.", 52.2297, 21.0122],
-    ["Dublin", "September 2024.", 53.3498, -6.2603],
-    ["Birr", "September 2024.", 53.0975, -7.9133],
-    ["Amritsar", "August 2024.", 31.634, 74.8723],
-    ["Snowdonia", "July 2024, an Airbnb with a hot tub.", 53.0685, -4.0763],
-    ["Conwy", "July 2024.", 53.2801, -3.8292],
-    ["Marbella", "May 2024, with Hugo.", 36.5101, -4.8825],
-    ["York", "April 2024.", 53.96, -1.0873],
-    ["Highlands", "February 2024.", 57.12, -4.71],
-    ["Belfast", "October 2023, one night.", 54.5973, -5.9301],
-    ["Great Langdale", "July 2023, 8 friends in a motorhome.", 54.447, -3.075],
-    ["Karnal", "Sachdeva HQ, in Haryana.", 29.6857, 76.9905],
-    ["Delhi", "Most recently December 2026.", 28.6139, 77.209],
-    ["Indianapolis", "August 2022, family wedding.", 39.7684, -86.1581],
-    ["Isle of Man", "June 2022, badminton competition.", 54.2361, -4.5481],
-    ["Katowice", "May 2022, badminton and paragliding.", 50.2649, 19.0238],
-    ["San Diego", "Summer 2019, visiting cousins.", 32.7157, -117.1611],
-    ["Los Angeles", "Summer 2019, briefly.", 34.0522, -118.2437],
-    ["Cornwall", "Summer 2019, with family.", 50.4, -4.9],
-    ["Edegem", "2016, the OLVE junior international, badminton.", 51.1566, 4.4453],
-    ["Annecy", "2016, paragliding.", 45.8992, 6.1294],
-    ["Geneva", "2016, with a friend and his mum.", 46.2044, 6.1432]
+    ["Sheffield", "", "grew up", 53.3811, -1.4701],
+    ["London", "until 2026", "home", 51.5074, -0.1278],
+    ["Las Vegas", "2026", "up $60", 36.1699, -115.1398],
+    ["Vienna", "2026", "GrafanaFest", 48.2082, 16.3738],
+    ["Verona", "2026", "Romeo, Juliet", 45.4384, 10.9916],
+    ["Málaga", "2026", "spiritual event", 36.7213, -4.4214],
+    ["Trento", "2026", "teaching English", 46.0679, 11.1211],
+    ["Venice", "2025", "with friends", 45.4408, 12.3155],
+    ["Padua", "2025", "Federico hosting", 45.4064, 11.8768],
+    ["Washington DC", "2025", "Grafana onboarding", 38.9072, -77.0369],
+    ["Langkawi", "2025", "the sunset", 6.35, 99.8],
+    ["Kuala Lumpur", "2025", "remarkable buildings", 3.139, 101.6869],
+    ["Penang", "2025", "went nuts", 5.4141, 100.3288],
+    ["Phuket", "2025", "elephant mud", 7.8804, 98.3923],
+    ["Amsterdam", "2025", "Van Gogh", 52.3676, 4.9041],
+    ["Piana Calzata", "2024", "man cave", 38.0042, 13.9022],
+    ["Łódź", "2024", "TEDx talk", 51.7592, 19.456],
+    ["Warsaw", "2024", "fridge magnets", 52.2297, 21.0122],
+    ["Dublin", "2024", "a wedding", 53.3498, -6.2603],
+    ["Birr", "2024", "Kinnitty Castle", 53.0975, -7.9133],
+    ["Amritsar", "2024", "Golden Temple", 31.634, 74.8723],
+    ["Snowdonia", "2024", "hot tub", 53.0685, -4.0763],
+    ["Conwy", "2024", "same trip", 53.2801, -3.8292],
+    ["Marbella", "2024", "competitive padel", 36.5101, -4.8825],
+    ["York", "2024", "badminton", 53.96, -1.0873],
+    ["Highlands", "2024", "solo drive", 57.12, -4.71],
+    ["Belfast", "2023", "Jordan Peterson", 54.5973, -5.9301],
+    ["Great Langdale", "2023", "tiny motorhome", 54.447, -3.075],
+    ["Karnal", "2022, 2023", "Sachdeva HQ", 29.6857, 76.9905],
+    ["Delhi", "2022 to 2026", "several trips", 28.6139, 77.209],
+    ["Indianapolis", "2022", "family wedding", 39.7684, -86.1581],
+    ["Isle of Man", "2022", "badminton", 54.2361, -4.5481],
+    ["Katowice", "2022", "badminton, paragliding", 50.2649, 19.0238],
+    ["San Diego", "2019", "visiting cousins", 32.7157, -117.1611],
+    ["Los Angeles", "2019", "briefly", 34.0522, -118.2437],
+    ["Cornwall", "2019", "with family", 50.4, -4.9],
+    ["Edegem", "2016", "OLVE badminton", 51.1566, 4.4453],
+    ["Annecy", "2016", "paragliding", 45.8992, 6.1294],
+    ["Geneva", "2016", "same trip", 46.2044, 6.1432]
   ];
   var map = L.map('map', {
     zoomControl: true,
@@ -142,67 +147,86 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);
 
-  var bounds = L.latLngBounds(places.map(function (p) { return [p[2], p[3]]; }));
+  var bounds = L.latLngBounds(places.map(function (p) { return [p[3], p[4]]; }));
   map.fitBounds(bounds, {padding: [28, 28]});
+  var home = map.getZoom();
 
-  var markers = [];
-  places.forEach(function (p, i) {
-    var icon = L.divIcon({
-      className: 'pin',
-      html: '<span></span>',
-      iconSize: [12, 12],
-      iconAnchor: [6, 6],
-      popupAnchor: [0, -8]
-    });
-    var m = L.marker([p[2], p[3]], {icon: icon, title: p[0]}).addTo(map);
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var glide = {behavior: calm ? 'auto' : 'smooth', block: 'center'};
+  var links = document.querySelectorAll('.places a[data-place]');
+  var card = document.getElementById('card');
+  var whole = document.getElementById('whole');
+
+  var markers = places.map(function (p, i) {
+    var icon = L.divIcon({className: 'pin', html: '<span></span>', iconSize: [12, 12], iconAnchor: [6, 6]});
+    var m = L.marker([p[3], p[4]], {icon: icon, title: p[0]}).addTo(map);
     var el = m.getElement();
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', p[0] + ', jump to its line');
-    m.on('click', function () { pick(i); });
+    el.setAttribute('aria-label', p[0]);
+    m.on('click', function () { show(i); spread(i); });
     m.on('keypress', function (e) {
-      if (e.originalEvent.key === 'Enter') jump(i);
+      if (e.originalEvent.key === 'Enter') show(i).focus();
     });
-    markers.push(m);
+    return m;
   });
 
-  var links = document.querySelectorAll('.places a[data-place]');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* go from a pin to its line in the text */
-  function jump(i) {
-    links.forEach(function (a) { a.classList.remove('here'); });
-    links[i].classList.add('here');
-    links[i].focus({preventScroll: true});
-    links[i].scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+  /* a pin fills the card; the page stays where it is */
+  function show(i) {
+    var p = places[i];
+    var a = document.createElement('a');
+    a.href = '#place-' + (i + 1);
+    [['year', p[1]], ['city', p[0]], ['words', p[2]]].forEach(function (x) {
+      if (!x[1]) return;
+      var span = document.createElement('span');
+      span.className = x[0];
+      span.textContent = x[1];
+      if (a.childNodes.length) a.appendChild(document.createTextNode(' '));
+      a.appendChild(span);
+    });
+    a.addEventListener('click', function (e) { e.preventDefault(); read(i); });
+    card.replaceChildren(a);
+    markers.forEach(function (m, n) {
+      m.getElement().classList.toggle('on', n === i);
+      m.setZIndexOffset(n === i ? 1000 : 0);
+    });
+    return a;
   }
 
-  /* where pins touch, zoom to fit the whole clump first so the right one can be picked */
-  function pick(i) {
+  /* the card goes to the full line */
+  function read(i) {
+    links.forEach(function (a, n) { a.classList.toggle('here', n === i); });
+    links[i].focus({preventScroll: true});
+    links[i].scrollIntoView(glide);
+  }
+
+  /* where pins touch, also zoom in so the ones next to it can be picked */
+  function spread(i) {
     var pts = markers.map(function (m) { return map.latLngToContainerPoint(m.getLatLng()); });
     var clump = [i];
     for (var k = 0; k < clump.length; k++) {
       pts.forEach(function (q, n) {
-        if (clump.indexOf(n) < 0 && q.distanceTo(pts[clump[k]]) < 11) clump.push(n);
+        if (clump.indexOf(n) < 0 && q.distanceTo(pts[clump[k]]) < 14) clump.push(n);
       });
     }
     var zoom = map.getZoom();
-    if (clump.length < 2 || zoom >= 12) return jump(i);
+    if (clump.length < 2 || zoom >= 12) return;
     var b = L.latLngBounds(clump.map(function (n) { return markers[n].getLatLng(); }));
-    var fit = Math.min(map.getBoundsZoom(b, false, L.point(100, 100)), 12);
-    map.flyTo(b.getCenter(), Math.max(fit, zoom + 1), {duration: 0.6});
+    var fit = Math.min(map.getBoundsZoom(b, false, L.point(80, 80)), 12);
+    /* if the whole clump will not fit any closer, close in on the pin that was tapped */
+    map.flyTo(fit > zoom ? b.getCenter() : markers[i].getLatLng(), Math.max(fit, zoom + 1), {duration: 0.6});
   }
 
-  links.forEach(function (a) {
+  map.on('zoomend', function () { whole.hidden = map.getZoom() <= home; });
+  whole.addEventListener('click', function () { map.flyToBounds(bounds, {padding: [28, 28], duration: 0.6}); });
+
+  /* a place in the text goes back up to the map */
+  links.forEach(function (a, i) {
+    a.id = 'place-' + (i + 1);
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var i = parseInt(a.getAttribute('data-place'), 10) - 1;
-      var m = markers[i];
-      if (!m) return;
-      document.getElementById('map').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
-      map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 6), {duration: 0.6});
-      setTimeout(function () {
-        map.openPopup('<b>' + places[i][0] + '</b><br>' + places[i][1], m.getLatLng(), {offset: [0, -2]});
-      }, 650);
+      show(i);
+      document.getElementById('map').scrollIntoView(glide);
+      map.flyTo(markers[i].getLatLng(), Math.max(map.getZoom(), 6), {duration: 0.6});
     });
   });
 })();
