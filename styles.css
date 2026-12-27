@@ -167,7 +167,8 @@ main p a:hover { color: var(--accent); }
 .photos img { aspect-ratio: 1; object-fit: cover; }
 .photos .laptop img { object-position: 50% 62%; }
 
-.photos figcaption {
+.photos figcaption,
+.young figcaption {
   margin-top: 8px;
   font-size: 14px;
   line-height: 1.4;
@@ -297,6 +298,20 @@ footer .note { margin: 0; }
   width: 100%;
   height: auto;
   background: rgba(0, 0, 0, .04);
+}
+
+.young { max-width: 420px; }
+
+/* the full stop on the books page; the padding gives a thumb something to hit */
+main p a.dot {
+  position: relative;
+  color: var(--accent);
+  text-decoration: none;
+}
+main p a.dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px -20px -4px -4px;
 }
 
 /* map */
