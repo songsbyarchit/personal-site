@@ -119,36 +119,17 @@ main p a { color: var(--accent); }
 
 .text .figure { margin: 32px 0; }
 
-/* home: two headlines, each with its paragraphs and a photograph; the type steps down in size */
-.home h2 {
-  margin: 0 0 20px;
-  font-size: clamp(52px, 6.6vw, 80px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.home .flip h2 { font-size: clamp(36px, 4.2vw, 48px); }
-
-.home .lead {
-  font-size: clamp(21px, 2.1vw, 25px);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-
-.home p + p { margin-top: 18px; }
-
+/* home: two paragraphs, each beside a small photograph */
 .spread {
   display: grid;
-  gap: 32px;
+  gap: 28px;
 }
 
-.spread + .spread { margin-top: 72px; }
+.spread + .spread { margin-top: 56px; }
 
+.home .figure { width: 200px; }
 .home .figure img { aspect-ratio: 1; object-fit: cover; }
-.home .laptop img { aspect-ratio: 4 / 5; object-position: 50% 84%; }
+.home .laptop img { object-position: 50% 62%; }
 
 /* footer */
 footer {
@@ -176,14 +157,15 @@ footer .note { margin: 0; }
 
 @media (min-width: 768px) {
   .spread {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 620px) 220px;
     gap: 48px;
     align-items: center;
   }
 
-  .spread + .spread { margin-top: 88px; }
+  .spread + .spread { margin-top: 64px; }
 
-  .spread.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .spread.flip { grid-template-columns: 220px minmax(0, 620px); }
+  .home .figure { width: 100%; }
   .spread.flip .figure { order: -1; }
 
   footer {
