@@ -40,9 +40,13 @@
 <main>
   <article class="text">
     <h1>Travel</h1>
-    <p>I am not much of a photographer, so I write a line about each place instead.</p>
-    <p class="places"><a href="#map" data-place="1">Sheffield</a> is where I grew up. <a href="#map" data-place="2">London</a> was home until December 2026. <a href="#map" data-place="3">Edegem</a>, in Belgium, is where I played the Olve junior international. <a href="#map" data-place="4">Łódź</a> means boat city, or strictly speaking just boat, and is where I gave my <a href="/tedx">TEDx talk</a>.</p>
-    <p class="places"><a href="#map" data-place="5">Trento</a>, in Italy, was May 2026. <a href="#map" data-place="6">Málaga</a>, in Spain, was June 2026, and twice before, once with Hugo. <a href="#map" data-place="7">Las Vegas</a> was for AWS re:Invent, from 29 November to 2 December 2026. <a href="#map" data-place="8">Delhi</a> was the way into India on 10 December. <a href="#map" data-place="9">Karnal</a>, in Haryana, north of Delhi, is Sachdeva HQ, and I spent 9 weeks then 7 weeks there in two consecutive winters, 2022 and 2023, thanks to working from home at <a href="/cisco">Cisco</a>. <a href="#map" data-place="10">Beas</a> is in Punjab, on the river it is named after. Tap a place to find it on the map.</p>
+    <p>I am not much of a photographer, so I write a line about each place instead. Tap one to find it on the map.</p>
+    <p class="places"><a href="#map" data-place="1">Sheffield</a> is where I grew up. <a href="#map" data-place="2">London</a> was home until December 2026. <a href="#map" data-place="3">Edegem</a>, in Belgium, is where I played the Olve junior international. <a href="#map" data-place="4">Annecy</a> and <a href="#map" data-place="5">Geneva</a> were with a friend and his mum, my first trip away without my parents, which felt cool.</p>
+    <p class="places"><a href="#map" data-place="6">Karnal</a>, in Haryana between Delhi and Chandigarh, is Sachdeva HQ, and I spent 9 weeks then 7 weeks there in two consecutive winters, 2022 and 2023, thanks to working from home at <a href="/cisco">Cisco</a>. <a href="#map" data-place="7">Delhi</a> was part of the same trips, and I have been back to both in August and September 2024, March and April 2026, and December 2026. <a href="#map" data-place="8">Amritsar</a> was August 2024, on the way to Karnal. <a href="#map" data-place="9">Beas</a> is in Punjab, on the river it is named after.</p>
+    <p class="places"><a href="#map" data-place="10">Katowice</a> was May 2022, for badminton and paragliding. The <a href="#map" data-place="11">Isle of Man</a> was June 2022. <a href="#map" data-place="12">Great Langdale</a>, in the Lake District, was July 2023. <a href="#map" data-place="13">Belfast</a> was one night in October 2023.</p>
+    <p class="places">The <a href="#map" data-place="14">Highlands</a> were February 2024, and <a href="#map" data-place="15">York</a> was that April. <a href="#map" data-place="16">Marbella</a> was May 2024, along with Málaga. <a href="#map" data-place="17">Snowdonia</a> and <a href="#map" data-place="18">Conwy</a> were July 2024. <a href="#map" data-place="19">Dublin</a> and <a href="#map" data-place="20">Birr</a> were September 2024. <a href="#map" data-place="21">Warsaw</a> was October 2024. <a href="#map" data-place="22">Łódź</a> was the same month, for my <a href="/tedx">TEDx talk</a>, and it means boat city, or strictly speaking just <em>boat</em>. <a href="#map" data-place="23">Piana Calzata</a>, in Sicily, was about two weeks in November 2024.</p>
+    <p class="places"><a href="#map" data-place="24">Amsterdam</a> was February 2025, for Cisco Live. <a href="#map" data-place="25">Langkawi</a>, <a href="#map" data-place="26">Kuala Lumpur</a>, <a href="#map" data-place="27">Penang</a> and <a href="#map" data-place="28">Phuket</a> were all March 2025. <a href="#map" data-place="29">Venice</a> and <a href="#map" data-place="30">Washington DC</a> were both August 2025.</p>
+    <p class="places"><a href="#map" data-place="31">Trento</a>, in Italy, was May 2026. <a href="#map" data-place="32">Málaga</a> was June 2026, and twice before, once with Hugo. <a href="#map" data-place="33">Verona</a> was July 2026. <a href="#map" data-place="34">Vienna</a> was August into September 2026, for GrafanaFest. <a href="#map" data-place="35">Blakedown</a>, in Worcestershire, was October 2026. <a href="#map" data-place="36">Berlin</a> was November 2026. <a href="#map" data-place="37">Las Vegas</a> was for AWS re:Invent, from 29 November to 2 December 2026.</p>
     <div id="map"></div>
   </article>
 </main>
@@ -50,9 +54,47 @@
 <script src="/assets/leaflet.js"></script>
 <script>
 (function () {
-  var places = [["Sheffield", "Where I grew up.", 53.3811, -1.4701], ["London", "Home until December 2026.", 51.5074, -0.1278], ["Edegem", "The Olve junior international, badminton.", 51.1566, 4.4453], ["Łódź", "TEDxUniversity of Łódź.", 51.7592, 19.456], ["Trento", "Italy, May 2026.", 46.0679, 11.1211], ["Málaga", "Spain, June 2026.", 36.7213, -4.4214], ["Las Vegas", "29 November to 2 December 2026, AWS re:Invent.", 36.1699, -115.1398], ["Delhi", "10 December 2026, the way into India.", 28.6139, 77.209], ["Karnal", "Sachdeva HQ, in Haryana, north of Delhi.", 29.6857, 76.9905], ["Beas", "Punjab, on the river Beas.", 31.5167, 75.2167]];
+  var places = [
+    ["Sheffield", "Where I grew up.", 53.3811, -1.4701],
+    ["London", "Home until December 2026.", 51.5074, -0.1278],
+    ["Edegem", "The Olve junior international, badminton.", 51.1566, 4.4453],
+    ["Annecy", "With a friend and his mum.", 45.8992, 6.1294],
+    ["Geneva", "With a friend and his mum.", 46.2044, 6.1432],
+    ["Karnal", "Sachdeva HQ, in Haryana.", 29.6857, 76.9905],
+    ["Delhi", "Most recently December 2026.", 28.6139, 77.209],
+    ["Amritsar", "August 2024.", 31.634, 74.8723],
+    ["Beas", "Punjab, on the river Beas.", 31.5167, 75.2167],
+    ["Katowice", "May 2022, badminton and paragliding.", 50.2649, 19.0238],
+    ["Isle of Man", "June 2022.", 54.2361, -4.5481],
+    ["Great Langdale", "July 2023.", 54.447, -3.075],
+    ["Belfast", "October 2023, one night.", 54.5973, -5.9301],
+    ["Highlands", "February 2024.", 57.12, -4.71],
+    ["York", "April 2024.", 53.96, -1.0873],
+    ["Marbella", "May 2024.", 36.5101, -4.8825],
+    ["Snowdonia", "July 2024.", 53.0685, -4.0763],
+    ["Conwy", "July 2024.", 53.2801, -3.8292],
+    ["Dublin", "September 2024.", 53.3498, -6.2603],
+    ["Birr", "September 2024.", 53.0975, -7.9133],
+    ["Warsaw", "October 2024.", 52.2297, 21.0122],
+    ["Łódź", "October 2024, TEDxUniversity of Łódź.", 51.7592, 19.456],
+    ["Piana Calzata", "November 2024, about two weeks.", 38.0042, 13.9022],
+    ["Amsterdam", "February 2025, Cisco Live.", 52.3676, 4.9041],
+    ["Langkawi", "March 2025.", 6.35, 99.8],
+    ["Kuala Lumpur", "March 2025.", 3.139, 101.6869],
+    ["Penang", "March 2025.", 5.4141, 100.3288],
+    ["Phuket", "March 2025.", 7.8804, 98.3923],
+    ["Venice", "August 2025.", 45.4408, 12.3155],
+    ["Washington DC", "August 2025.", 38.9072, -77.0369],
+    ["Trento", "May 2026.", 46.0679, 11.1211],
+    ["Málaga", "June 2026, and twice before.", 36.7213, -4.4214],
+    ["Verona", "July 2026.", 45.4384, 10.9916],
+    ["Vienna", "August to September 2026, GrafanaFest.", 48.2082, 16.3738],
+    ["Blakedown", "October 2026.", 52.407, -2.175],
+    ["Berlin", "November 2026.", 52.52, 13.405],
+    ["Las Vegas", "29 November to 2 December 2026, AWS re:Invent.", 36.1699, -115.1398]
+  ];
   var map = L.map('map', {
-    zoomControl: false,
+    zoomControl: true,
     scrollWheelZoom: false,
     dragging: !L.Browser.mobile,
     attributionControl: true
@@ -64,13 +106,13 @@
   }).addTo(map);
 
   var markers = [];
-  places.forEach(function (p, i) {
+  places.forEach(function (p) {
     var icon = L.divIcon({
       className: 'pin',
-      html: '<span>' + (i + 1) + '</span>',
-      iconSize: [20, 20],
-      iconAnchor: [10, 10],
-      popupAnchor: [0, -12]
+      html: '<span></span>',
+      iconSize: [12, 12],
+      iconAnchor: [6, 6],
+      popupAnchor: [0, -8]
     });
     var m = L.marker([p[2], p[3]], {icon: icon, title: p[0]}).addTo(map);
     m.bindPopup('<b>' + p[0] + '</b><br>' + p[1]);
@@ -86,7 +128,7 @@
       var i = parseInt(a.getAttribute('data-place'), 10) - 1;
       var m = markers[i];
       if (!m) return;
-      map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 5), {duration: 0.6});
+      map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 6), {duration: 0.6});
       setTimeout(function () { m.openPopup(); }, 650);
     });
   });
