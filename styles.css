@@ -302,7 +302,7 @@ footer .note { margin: 0; }
 /* map */
 #map {
   height: 360px;
-  margin-top: 32px;
+  margin: 28px 0;
   border: 1px solid var(--hairline);
   background: rgba(0, 0, 0, .03);
 }
@@ -316,6 +316,7 @@ footer .note { margin: 0; }
 }
 #map .leaflet-control-attribution a { color: var(--faint); }
 .pin { background: none; border: 0; }
+.places a.here { color: var(--accent); }
 .pin span {
   display: block;
   width: 12px;

@@ -25,7 +25,6 @@
 <header class="rail">
   <a class="name" href="/">Archit Sachdeva</a>
   <nav aria-label="Pages">
-    <a href="/work">Work</a>
     <a href="/projects">Projects</a>
     <a href="/tedx">TEDx</a>
     <a href="/music" class="next">Music</a>
@@ -37,7 +36,8 @@
 <main>
   <article class="text">
     <h1>Travel</h1>
-    <p>I am not much of a photographer, so I write a line about each place instead. Tap one to find it on the map.</p>
+    <p>I am not much of a photographer, so I write a line about each place instead. Tap a pin to jump to its line, or a place to find it on the map.</p>
+    <div id="map" role="region" aria-label="Map of places"></div>
     <p class="places"><a href="#map" data-place="1">Sheffield</a> is where I grew up. <a href="#map" data-place="2">London</a> was home until December 2026. <a href="#map" data-place="3">Edegem</a>, in Belgium, is where I played the Olve junior international. <a href="#map" data-place="4">Annecy</a> and <a href="#map" data-place="5">Geneva</a> were with a friend and his mum, my first trip away without my parents, which felt cool.</p>
     <h2>2022</h2>
     <p class="places"><a href="#map" data-place="6">Katowice</a> was May, for badminton and paragliding, and I was taken around by a lovely chap called Marek (super common name), who drives like Verstappen. Polish folks are straightforward, yet very loving. The <a href="#map" data-place="7">Isle of Man</a> was June with my sister Grace, coaching her, and I liked it. <a href="#map" data-place="8">Karnal</a>, in Haryana between Delhi and Chandigarh, is Sachdeva HQ, and I spent 9 weeks then 7 weeks there in two consecutive winters, 2022 and 2023, thanks to working from home at <a href="/cisco">Cisco</a>. <a href="#map" data-place="9">Delhi</a> was part of the same trips, and I have been back to both in August and September 2024, March and April 2026, and December 2026.</p>
@@ -49,7 +49,6 @@
     <p class="places"><a href="#map" data-place="23">Amsterdam</a> was February, for Cisco Live. <a href="#map" data-place="24">Langkawi</a>, <a href="#map" data-place="25">Kuala Lumpur</a>, <a href="#map" data-place="26">Penang</a> and <a href="#map" data-place="27">Phuket</a> were all March. <a href="#map" data-place="28">Venice</a> and <a href="#map" data-place="29">Washington DC</a> were both August.</p>
     <h2>2026</h2>
     <p class="places"><a href="#map" data-place="30">Trento</a>, in Italy, was May. <a href="#map" data-place="31">Málaga</a> was June, and twice before, once with Hugo. <a href="#map" data-place="32">Verona</a> was July. <a href="#map" data-place="33">Vienna</a> was August into September, for GrafanaFest. <a href="#map" data-place="34">Blakedown</a>, in Worcestershire, was October. <a href="#map" data-place="35">Berlin</a> was November. <a href="#map" data-place="36">Las Vegas</a> was for AWS re:Invent, from 29 November to 2 December. <a href="#map" data-place="37">Beas</a>, in Punjab on the river it is named after, was December.</p>
-    <div id="map"></div>
   </article>
 </main>
 
@@ -107,8 +106,11 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);
 
+  var bounds = L.latLngBounds(places.map(function (p) { return [p[2], p[3]]; }));
+  map.fitBounds(bounds, {padding: [28, 28]});
+
   var markers = [];
-  places.forEach(function (p) {
+  places.forEach(function (p, i) {
     var icon = L.divIcon({
       className: 'pin',
       html: '<span></span>',
@@ -117,21 +119,54 @@
       popupAnchor: [0, -8]
     });
     var m = L.marker([p[2], p[3]], {icon: icon, title: p[0]}).addTo(map);
-    m.bindPopup('<b>' + p[0] + '</b><br>' + p[1]);
+    var el = m.getElement();
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', p[0] + ', jump to its line');
+    m.on('click', function () { pick(i); });
+    m.on('keypress', function (e) {
+      if (e.originalEvent.key === 'Enter') jump(i);
+    });
     markers.push(m);
   });
 
-  var bounds = L.latLngBounds(places.map(function (p) { return [p[2], p[3]]; }));
-  map.fitBounds(bounds, {padding: [28, 28]});
+  var links = document.querySelectorAll('.places a[data-place]');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('.places a[data-place]').forEach(function (a) {
+  /* go from a pin to its line in the text */
+  function jump(i) {
+    links.forEach(function (a) { a.classList.remove('here'); });
+    links[i].classList.add('here');
+    links[i].focus({preventScroll: true});
+    links[i].scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+  }
+
+  /* where pins touch, zoom to fit the whole clump first so the right one can be picked */
+  function pick(i) {
+    var pts = markers.map(function (m) { return map.latLngToContainerPoint(m.getLatLng()); });
+    var clump = [i];
+    for (var k = 0; k < clump.length; k++) {
+      pts.forEach(function (q, n) {
+        if (clump.indexOf(n) < 0 && q.distanceTo(pts[clump[k]]) < 11) clump.push(n);
+      });
+    }
+    var zoom = map.getZoom();
+    if (clump.length < 2 || zoom >= 12) return jump(i);
+    var b = L.latLngBounds(clump.map(function (n) { return markers[n].getLatLng(); }));
+    var fit = Math.min(map.getBoundsZoom(b, false, L.point(100, 100)), 12);
+    map.flyTo(b.getCenter(), Math.max(fit, zoom + 1), {duration: 0.6});
+  }
+
+  links.forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var i = parseInt(a.getAttribute('data-place'), 10) - 1;
       var m = markers[i];
       if (!m) return;
+      document.getElementById('map').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
       map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 6), {duration: 0.6});
-      setTimeout(function () { m.openPopup(); }, 650);
+      setTimeout(function () {
+        map.openPopup('<b>' + places[i][0] + '</b><br>' + places[i][1], m.getLatLng(), {offset: [0, -2]});
+      }, 650);
     });
   });
 })();
