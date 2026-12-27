@@ -1,398 +1,344 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="light" />
-<title>Archit Sachdeva · Technical storyteller</title>
-<meta name="description" content="Archit Sachdeva is an observability advocate at Grafana Labs in London. He is also a storytelling coach, TEDx speaker, musician and badminton coach." />
-<meta property="og:title" content="Archit Sachdeva · Technical storyteller" />
-<meta property="og:image" content="https://i.ytimg.com/vi/PDUn3L-Z8ao/hqdefault.jpg" />
-<meta name="theme-color" content="#7b0d25" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%238a1230'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23fbfaf8' font-family='Georgia'>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#fcf8f5;
-  --fg:#2a1215;
-  --muted:#7a6461;
-  --rule:#ecdcd7;
-  --card:#f7ece9;
-  --accent:#8a1230;
-  --teal:#5c0a1b;
-  --rose:#c25b6e;
-  --band:#7b0d25;
-  --band-deep:#5c0a1b;
-  --on-band:#fbf3ec;
-  --blush:#f6bfc8;
-  --serif:'Newsreader',Georgia,serif;
-  --sans:'Geist',system-ui,-apple-system,sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s;}
-a:hover{color:var(--accent);text-decoration-color:currentColor;}
-a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
-img{max-width:100%;display:block;}
-p{margin:0 0 14px;}
-::selection{background:var(--accent);color:var(--bg);}
-.wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
-.label{font-size:.86rem;color:var(--muted);}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Archit Sachdeva</title>
+  <meta name="description" content="Archit Sachdeva tells technical stories. Account executive at Bending Spoons from January 2027, previously an observability advocate at Grafana Labs. TEDx speaker, storytelling coach, musician and badminton coach.">
+  <meta property="og:title" content="Archit Sachdeva">
+  <meta property="og:description" content="Archit Sachdeva tells technical stories. Account executive at Bending Spoons from January 2027, previously an observability advocate at Grafana Labs.">
+  <meta property="og:image" content="https://i.ytimg.com/vi/PDUn3L-Z8ao/hqdefault.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23fff' font-family='Inter,Helvetica,Arial,sans-serif' font-weight='700'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #000;
+      --body: rgba(0, 0, 0, .75);
+      --faint: rgba(0, 0, 0, .4);
+      --ghost: rgba(0, 0, 0, .3);
+      --hairline: rgba(0, 0, 0, .12);
+      --footline: rgba(0, 0, 0, .1);
+      color-scheme: light;
+    }
 
-/* royal red bands */
-.band{background:var(--band);color:var(--on-band);}
-.band a:hover{color:var(--blush);}
-.band .label{color:rgba(251,243,236,.74);}
-.band a:focus-visible,.band button:focus-visible{outline-color:var(--blush);}
-.loc{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--on-band);}
-.loc svg{width:18px;height:18px;flex:0 0 auto;color:var(--blush);}
-.loc-dot{animation:pulse 2.4s ease-out infinite;transform-origin:12px 10px;transform-box:view-box;}
-@keyframes pulse{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
-.now{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 18px;font-size:1.02rem;}
-.now .sep{width:1px;height:18px;background:rgba(251,243,236,.3);}
+    * { box-sizing: border-box; }
 
-/* nav */
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:28px 0;}
-.top .name{font-weight:500;display:flex;align-items:center;gap:10px;}
-.top nav{display:flex;gap:22px;font-size:.92rem;color:rgba(251,243,236,.8);}
-.top nav a{text-decoration:none;}
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:end;padding:56px 0 80px;}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,6.2rem);line-height:.98;letter-spacing:-.025em;margin:14px 0 28px;}
-.hero .portrait{border-radius:6px;aspect-ratio:1;object-fit:cover;width:100%;height:auto;}
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-/* sections */
-section{padding:56px 0 72px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px 40px;}
-section > header h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0;}
-section > header h2 em{color:var(--accent);}
-section > header .label{margin-top:10px;}
-.body{min-width:0;}
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
 
-main section + section{border-top:1px solid var(--rule);}
+    a:hover { text-decoration: none; }
 
+    a:focus-visible {
+      outline: 2px solid #000;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
 
-/* tedx */
-.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111;cursor:pointer;}
-.video img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
-.video:hover img{transform:scale(1.015);}
-.video .badge{position:absolute;left:16px;top:16px;background:#e62b1e;color:#fff;font-weight:600;padding:3px 9px;border-radius:4px;font-size:.78rem;}
-.video .play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;background:rgba(251,250,248,.94);color:#1a1917;font-weight:500;font-size:.92rem;padding:10px 16px 10px 14px;border-radius:999px;}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-.talk h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.15;margin:32px 0 16px;}
-.facts{list-style:none;margin:0 0 24px;padding:0;}
-.facts li{display:grid;grid-template-columns:36px 1fr;padding:8px 0;border-bottom:1px solid var(--rule);}
-.facts li span{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums;padding-top:2px;}
+    ::selection { background: #000; color: #fff; }
 
-/* numbers */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;margin:0;padding:0;list-style:none;}
-.stats li{border-top:1px solid var(--rule);padding-top:14px;}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1.05;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
-.stats b small{font-size:.55em;color:var(--muted);}
-.stats span{display:block;color:var(--muted);font-size:.9rem;line-height:1.4;margin-top:6px;}
+    .shell {
+      width: 100%;
+      max-width: 1216px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
 
-/* path: timeline */
-.rows{--yr:80px;--gap:44px;--shot:150px;--pad:22px;--dot:11px;--yr-lh:1.56rem;--rail:color-mix(in srgb,var(--accent) 38%,var(--rule));list-style:none;margin:0;padding:0;}
-.rows li{--pt:var(--pad);--rx:calc(var(--yr) + var(--gap) / 2);--dy:calc(var(--pt) + var(--yr-lh) / 2);position:relative;display:grid;grid-template-columns:var(--yr) var(--shot) minmax(0,1fr);column-gap:var(--gap);padding:var(--pt) 0 var(--pad);align-items:start;}
-.rows li:first-child{--pt:0px;}
-.rows li::before{content:"";position:absolute;left:calc(var(--rx) - 1px);top:0;bottom:0;width:2px;background:var(--rail);}
-.rows li:first-child::before{top:var(--dy);}
-.rows li:last-child::before{bottom:calc(100% - var(--dy));}
-.rows li::after{content:"";position:absolute;left:calc(var(--rx) - var(--dot) / 2);top:calc(var(--dy) - var(--dot) / 2);width:var(--dot);height:var(--dot);border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg);transition:transform .2s;}
-.rows li:first-child::after{box-shadow:0 0 0 4px var(--bg),0 0 0 7px color-mix(in srgb,var(--accent) 30%,transparent);}
-.rows li:hover::after{transform:scale(1.25);}
-.rows .yr{font-family:var(--serif);font-size:1.3rem;line-height:var(--yr-lh);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;}
-.rows h4{margin:0;font-size:1rem;font-weight:500;line-height:1.5rem;}
-.rows h4 span{color:var(--muted);font-weight:400;}
-.rows p{margin:4px 0 0;color:var(--muted);font-size:.95rem;}
-.rows li > *{grid-row:1;}
-.rows .yr{grid-column:1;}
-.rows .shot{grid-column:2;}
-.rows li > div:nth-child(2){grid-column:3;}
-.rows .shot{justify-self:start;width:100%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--card);}
-.rows .shot img{display:block;width:100%;height:100%;object-fit:cover;}
+    /* nav */
+    .top { padding-top: 40px; }
 
-/* builds */
-.intro-line{font-family:var(--serif);font-size:1.25rem;margin:0 0 24px;color:var(--muted);font-style:italic;}
-.project{padding:24px 0;border-bottom:1px solid var(--rule);}
-.project:first-of-type{padding-top:0;}
-.project:last-of-type{border-bottom:0;padding-bottom:0;}
-.project h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.2;margin:0 0 8px;}
-.project h3 strong{font-weight:600;}
-.project .helps{margin:0 0 6px;}
-.project .how summary{cursor:pointer;font-size:.88rem;color:var(--accent);list-style:none;display:inline-flex;gap:6px;align-items:center;padding:4px 0;}
-.project .how summary::-webkit-details-marker{display:none;}
-.project .how summary::after{content:"+";}
-.project .how[open] summary::after{content:"\2212";}
-.project .how p{margin:4px 0 0;color:var(--muted);font-size:.95rem;}
-.project .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:baseline;margin-top:12px;}
-.stack{display:flex;flex-wrap:wrap;gap:6px;}
-.stack span{font-size:.78rem;border:1px solid var(--rule);border-radius:4px;padding:2px 7px;color:var(--muted);}
-.gh{font-size:.9rem;}
+    .top nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 32px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
 
-/* habits */
-.habits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-.habit{background:var(--card);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;}
-.habit svg{width:100%;height:120px;}
-.habit p{margin:0;font-family:var(--serif);font-size:1.2rem;line-height:1.2;}
-.habit small.legend{display:block;margin-top:6px;font-family:var(--sans);font-size:.8rem;color:var(--muted);}
-.habit .ink{stroke:var(--fg);}
-.habit .inkfill{fill:var(--fg);}
-.scribble{stroke-dasharray:1;stroke-dashoffset:0;}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;height:120px;}
-.score div{border-radius:6px;background:var(--rule);padding:8px 10px;}
-.score b{display:block;font-size:1.05rem;font-weight:600;color:var(--fg);}
-.score small{font-size:.68rem;color:var(--muted);line-height:1.15;display:block;}
+    .top nav a {
+      text-decoration: none;
+      color: var(--ghost);
+      transition: color .15s;
+    }
 
-/* footer */
-footer{padding:80px 0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px;}
-footer .big{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7vw,5.4rem);line-height:1;letter-spacing:-.025em;margin:0 0 36px;}
-.links{display:flex;flex-wrap:wrap;gap:12px;}
-.links a{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid rgba(251,243,236,.45);border-radius:999px;text-decoration:none;font-weight:500;transition:background .15s,color .15s,border-color .15s;}
-.links a svg{width:18px;height:18px;flex:0 0 auto;}
-.links a:hover{background:var(--on-band);color:var(--band-deep);border-color:var(--on-band);}
-footer .meta{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:24px;text-align:right;font-size:.9rem;color:rgba(251,243,236,.78);}
-footer .meta-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
-footer .disclaimer{margin:0;}
-footer .meta .loc{font-weight:400;color:inherit;gap:6px;}
-footer .meta .loc svg{width:15px;height:15px;color:var(--blush);}
-@media (max-width:560px){footer .meta,footer .meta-end{align-items:flex-start;text-align:left;}footer .disclaimer{order:1;}}
+    .top nav a:hover,
+    .top nav a[aria-current="page"] { color: var(--ink); }
 
+    /* page */
+    main {
+      flex: 1;
+      width: 100%;
+      padding-top: 64px;
+    }
 
-#nl-badge-frame{display:none !important;}
+    .column { max-width: 100%; }
 
-@media (max-width:860px){
-  .now .sep{display:none;}
-  .now{flex-direction:column;align-items:flex-start;gap:6px;}
-  body{font-size:16px;}
-  .hero{grid-template-columns:minmax(0,1fr) 240px;gap:40px;padding:40px 0 64px;}
-  section{grid-template-columns:1fr;padding:44px 0 56px;}
-  section > header{margin-bottom:16px;}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .habits{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .rows{--yr:60px;--gap:36px;--shot:120px;}
-}
-@media (max-width:560px){
-  .top nav{display:none;}
-  .hero{grid-template-columns:1fr;gap:32px;padding:32px 0 56px;}
-  .hero .portrait{max-width:240px;order:-1;}
-  .habits{grid-template-columns:1fr;}
-  .rows{--yr:46px;--gap:28px;--pad:18px;--dot:9px;--yr-lh:1.3rem;}
-  .rows li{grid-template-columns:var(--yr) minmax(0,1fr);}
-  .rows .shot{display:none;}
-  .rows li > div:nth-child(2){grid-column:2;}
-  .rows .yr{font-size:1.05rem;}
-  .rows h4{font-size:.95rem;line-height:1.3rem;}
-  .rows p{font-size:.88rem;line-height:1.45;}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *{animation:none!important;transition:none!important;}
-}
-</style>
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .intro {
+      margin-top: 20px;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro p,
+    .section .prose p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--body);
+    }
+
+    /* numbers */
+    .numbers {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 32px;
+      max-width: 640px;
+    }
+
+    .numbers .num {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-feature-settings: "tnum" 1, "ss01" 1;
+    }
+
+    .numbers .num small { font-size: .55em; font-weight: 600; }
+
+    .numbers .label {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--faint);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--hairline);
+      margin: 64px 0 48px;
+    }
+
+    /* sections */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .section .prose {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* footer */
+    footer {
+      width: 100%;
+      margin-top: 96px;
+      border-top: 1px solid var(--footline);
+      padding: 16px 24px 64px;
+      font-size: 14px;
+      color: var(--faint);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    footer .links { display: flex; gap: 20px; }
+
+    footer .links a {
+      text-decoration: none;
+      transition: color .15s;
+    }
+
+    footer .links a:hover { color: var(--ink); }
+
+    footer .note { margin: 0; }
+
+    @media (min-width: 768px) {
+      .shell,
+      footer { padding-left: 64px; padding-right: 64px; }
+
+      .top { padding-top: 56px; }
+
+      main { padding-top: 96px; }
+
+      .column { max-width: 704px; }
+
+      hr { margin: 64px 0 48px; }
+
+      .section {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 64px;
+        align-items: start;
+      }
+
+      .section .prose { grid-column: span 2; }
+
+      footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
 </head>
-<body>
-<div class="band">
-<div class="wrap">
 
-<header class="top">
-  <div class="name">Archit Sachdeva</div>
-  <nav aria-label="Sections"><a href="#path">Experience</a><a href="#tedx">Talk</a><a href="#builds">Projects</a><a href="#hello">Contact</a></nav>
+<body>
+
+<header class="shell top">
+  <nav aria-label="Sections">
+    <a href="/" aria-current="page">home</a>
+    <a href="#work">work</a>
+    <a href="#talk">talk</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </nav>
 </header>
 
-<div class="hero">
-  <div>
-    <h1>Technical<br>storyteller</h1>
-    <div class="now">
-      <span class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="loc-dot" cx="12" cy="10" r="4" fill="currentColor"/><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>London, UK</span>
-      <span class="sep" aria-hidden="true"></span>
-      <span>Account executive @ Bending Spoons</span>
+<main class="shell">
+  <div class="column">
+
+    <h1>Hey, I'm Archit</h1>
+
+    <div class="intro">
+      <p>I live in London and I tell technical stories for a living. That means I take something complicated and help the person in front of me understand why it matters.</p>
+      <p>In January 2027 I start at <a href="https://bendingspoons.com/" target="_blank" rel="noopener">Bending Spoons</a> as an account executive, in the Milan office. Before that I was an observability advocate at <a href="https://grafana.com/" target="_blank" rel="noopener">Grafana Labs</a>, working with SRE and DevOps teams across the UK, Ireland and South Africa.</p>
+      <p>I never went to university. I did a degree apprenticeship at <a href="https://www.cisco.com/" target="_blank" rel="noopener">Cisco</a> instead and stayed four years, moving from technical marketing to solutions engineering. My first job before all of that was coaching badminton.</p>
+      <p>The rest of my time goes on a guitar, a badminton court, and a growing pile of small software projects.</p>
     </div>
-  </div>
-  <img class="portrait" src="assets/guitar.jpg" width="694" height="694" alt="Archit playing guitar">
-</div>
 
-</div>
-</div>
-
-<div class="wrap">
-<main>
-
-<!-- PATH -->
-<section id="path">
-  <header><h2>Experience</h2></header>
-  <div class="body">
-    <ol class="rows">
-      <li><div class="yr">2027</div><div><h4>Account executive <span>· Bending Spoons</span></h4><p>I start at the Milan office in January 2027.</p></div></li>
-      <li><div class="yr">2025</div><div><h4>Observability advocate <span>· Grafana Labs</span></h4><p>I work with SRE and DevOps teams in the UK, Ireland and South Africa.</p></div><div class="shot"><img src="images/grafana-labs.jpg" alt="Grafana logo" loading="lazy"></div></li>
-      <li><div class="yr">2025</div><div><h4>Solutions engineer <span>· Cisco Meraki</span></h4><p>I gave product demos and sized networks for schools in the UK and Ireland.</p></div><div class="shot"><img src="images/cisco-meraki.jpg" alt="Meraki video posts for UK schools" loading="lazy"></div></li>
-      <li><div class="yr">2024</div><div><h4>Technical marketing engineer <span>· Webex</span></h4><p>I made video guides to help teams explain and sell the product.</p></div><div class="shot"><img src="images/webex.jpg" alt="Webex logo" loading="lazy"></div></li>
-      <li><div class="yr">Łódź</div><div><h4>Speaker <span>· TEDx</span></h4><p>I asked the organisers for a place to speak in a LinkedIn message.</p></div><div class="shot"><img src="images/tedx.jpg" alt="Archit Sachdeva on the TEDx stage at University of Łódź" loading="lazy"></div></li>
-      <li><div class="yr">2023</div><div><h4>Storytelling coach <span>· Speakademy</span></h4><p>I help founders and business leaders tell their story. I still do this work.</p></div><div class="shot"><img src="images/speakademy.jpg" alt="Speakademy YouTube videos on storytelling" loading="lazy"></div></li>
-      <li><div class="yr">BSc</div><div><h4>Degree apprentice <span>· Cisco</span></h4><p>I got a First Class BSc in Digital Technology Solutions. I also got the CCNA certification.</p></div><div class="shot"><img src="images/cisco.jpg" alt="Cisco logo" loading="lazy"></div></li>
-      <li><div class="yr">2019</div><div><h4>Badminton coach <span>· Babolat</span></h4><p>I made training plans for international players and went with them to tournaments.</p></div><div class="shot"><img src="images/babolat.jpg" alt="Level 2 Certificate in Coaching Badminton" loading="lazy"></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- NUMBERS -->
-<section id="numbers">
-  <header><h2>Numbers</h2></header>
-  <div class="body">
-    <ul class="stats">
-      <li><b>236<small>%</small></b><span>Sales quota achieved during my ramp-up period</span></li>
-      <li><b>140<small>%</small></b><span>Average quota achieved since then</span></li>
-      <li><b><small>$</small>364<small>K</small></b><span>New revenue that I sourced</span></li>
-      <li><b>5<small>yrs</small></b><span>In customer-facing technical roles</span></li>
-      <li><b>200<small>+</small></b><span>Open mic performances</span></li>
-      <li><b>5<small>×</small></b><span>Captain of the Yorkshire badminton team</span></li>
-      <li><b>2</b><span>National badminton medals</span></li>
-      <li><b>5,272</b><span>Followers on LinkedIn</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- TEDX -->
-<section id="tedx" class="talk">
-  <header><h2>TEDxUniversity of Łódź</h2></header>
-  <div class="body">
-    <div class="video" id="video" role="button" tabindex="0" aria-label="Play TEDx talk">
-      <img src="https://i.ytimg.com/vi/PDUn3L-Z8ao/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/PDUn3L-Z8ao/hqdefault.jpg'" alt="Archit on the TEDx stage">
-      <div class="badge">TEDx</div>
-      <span class="play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="currentColor"/></svg>Play talk</span>
-    </div>
-    <h3>The Natural Remedy for Loneliness</h3>
-    <ul class="facts">
-      <li><span>01</span>I had no contacts and no introduction</li>
-      <li><span>02</span>I sent the organisers a LinkedIn message, then more messages</li>
-      <li><span>03</span>I spoke on the TEDx stage in Poland</li>
-    </ul>
-    <p><a href="https://www.youtube.com/watch?v=PDUn3L-Z8ao" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
-  </div>
-</section>
-
-<!-- BUILDS -->
-<section id="builds">
-  <header><h2>Projects</h2></header>
-  <div class="body">
-
-    <article class="project">
-      <h3><strong>MicroLearn:</strong> A WhatsApp bot that teaches a topic in small parts.</h3>
-      <p class="helps">It sends short lessons during the day, not one long answer.</p>
-      <details class="how"><summary>How it works</summary><p>A delay engine spaces the replies across the day. A knowledge graph stores the topics. The bot also has a quiz mode and sends a PDF report each day.</p></details>
-      <div class="foot">
-        <div class="stack"><span>FastAPI</span><span>Supabase</span><span>Redis</span><span>Twilio</span><span>ElevenLabs</span><span>Railway</span></div>
-        <a class="gh" href="https://github.com/songsbyarchit/microlearn" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="numbers">
+      <div>
+        <div class="num">236<small>%</small></div>
+        <div class="label">Sales quota during my ramp-up period</div>
       </div>
-    </article>
-
-    <article class="project">
-      <h3><strong>Tenably:</strong> A WhatsApp agent that books flat viewings.</h3>
-      <p class="helps">It finds viewing times that fit your calendar.</p>
-      <details class="how"><summary>How it works</summary><p>Renters in London often get messages from many landlords. The agent checks your calendar and travel time for free 30-minute slots. Then it sends you a calendar invite to accept or decline.</p></details>
-      <div class="foot">
-        <div class="stack"><span>WhatsApp</span><span>AI agent</span><span>Viewings</span></div>
-        <a class="gh" href="https://github.com/songsbyarchit/tenably-whatsapp" target="_blank" rel="noopener">GitHub ↗</a>
+      <div>
+        <div class="num"><small>$</small>364<small>K</small></div>
+        <div class="label">New revenue that I sourced</div>
       </div>
-    </article>
-
-    <article class="project">
-      <h3><strong>Reflectify:</strong> A search tool for your own notes.</h3>
-      <p class="helps">It finds notes by meaning, not only by exact words.</p>
-      <details class="how"><summary>How it works</summary><p>It uses OpenAI embeddings and vector search to compare your search with your notes.</p></details>
-      <div class="foot">
-        <div class="stack"><span>OpenAI embeddings</span><span>Vector search</span><span>Python</span></div>
-        <a class="gh" href="https://github.com/songsbyarchit/reflective-exp" target="_blank" rel="noopener">GitHub ↗</a>
+      <div>
+        <div class="num">200<small>+</small></div>
+        <div class="label">Open mic performances</div>
       </div>
-    </article>
+      <div>
+        <div class="num">5<small>&times;</small></div>
+        <div class="label">Captain of the Yorkshire badminton team</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <section class="section" id="work">
+      <h2>Work</h2>
+      <div class="prose">
+        <p>At Grafana Labs I worked with SRE and DevOps teams who run large systems. My job was to show them what their own telemetry could tell them, in demos, talks and long conversations about dashboards nobody reads.</p>
+        <p>Before that I was at <a href="https://meraki.cisco.com/" target="_blank" rel="noopener">Cisco Meraki</a>, giving demos and sizing networks for schools across the UK and Ireland. At <a href="https://www.webex.com/" target="_blank" rel="noopener">Webex</a> I made video guides that helped teams explain and sell the product. And before that, a degree apprenticeship that got me a First in Digital Technology Solutions and a CCNA.</p>
+        <p>My first job was coaching badminton for <a href="https://www.babolat.com/" target="_blank" rel="noopener">Babolat</a>. I wrote training plans for international players and travelled with them to tournaments.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="section" id="talk">
+      <h2>Talk</h2>
+      <div class="prose">
+        <p>I run a small consultancy called Speakademy. I help founders and business leaders find the story they already have, then say it without hiding behind slides.</p>
+        <p>I spoke at TEDxUniversity of Łódź. I had no contacts and no introduction, so I sent the organisers a LinkedIn message, then a few more. The talk is called <a href="https://www.youtube.com/watch?v=PDUn3L-Z8ao" target="_blank" rel="noopener">The Natural Remedy for Loneliness</a>.</p>
+        <p>The same skill carries across all of it. A stage, a sales call and a product demo ask for the same thing: one idea, told plainly, to one person at a time.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="prose">
+        <p><a href="https://github.com/songsbyarchit/microlearn" target="_blank" rel="noopener">MicroLearn</a> is a WhatsApp bot that teaches a topic in small parts through the day, instead of one long answer. A delay engine spaces the replies, a knowledge graph holds the topics, and a quiz checks what stuck.</p>
+        <p><a href="https://github.com/songsbyarchit/tenably-whatsapp" target="_blank" rel="noopener">Tenably</a> books flat viewings. Renting in London means a dozen landlord chats and no idea who is who, so it checks your calendar and travel time for free slots and sends you an invite to accept.</p>
+        <p><a href="https://github.com/songsbyarchit/reflective-exp" target="_blank" rel="noopener">Reflectify</a> finds the note you half remember. It searches your own writing by meaning, using embeddings, rather than by exact words.</p>
+        <p>I build these to learn the thing properly. Each one started as a rough version I was slightly embarrassed by.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="section" id="off">
+      <h2>Off the clock</h2>
+      <div class="prose">
+        <p>I play badminton at county level and captained Yorkshire. I have two national medals, and I still coach when someone asks.</p>
+        <p>I sing and play guitar, mostly Hindi music and rather a lot of Passenger. More than 200 open mics so far.</p>
+        <p>I read widely, I travel when I can, and I write things down so I can find them again later.</p>
+      </div>
+    </section>
 
   </div>
-</section>
-
-<!-- HABITS -->
-<section id="habits">
-  <header><h2>How I work</h2></header>
-  <div class="body habits">
-    <div class="habit">
-      <svg viewBox="0 0 200 170" aria-hidden="true"><path d="M20 90 C40 30 60 150 80 70 S120 130 130 80" fill="none" stroke="var(--muted)" stroke-width="2"/><circle class="ink" cx="140" cy="80" r="34" fill="none" stroke-width="3"/><line class="ink" x1="164" y1="104" x2="190" y2="130" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="80" r="5" fill="var(--accent)"/></svg>
-      <p>I find the real problem first.</p>
-    </div>
-    <div class="habit">
-      <svg viewBox="0 0 200 170" aria-hidden="true"><g fill="none" stroke-width="3"><circle cx="70" cy="70" r="42" stroke="var(--accent)"/><circle cx="130" cy="70" r="42" stroke="var(--teal)"/><circle cx="100" cy="112" r="42" stroke="var(--rose)"/></g></svg>
-      <p>I don't see hard lines between domains.<small class="legend">I operate wherever needed across product, GTM, ops, sales and engineering.</small></p>
-    </div>
-    <div class="habit">
-      <svg viewBox="0 0 200 170" aria-hidden="true"><path class="scribble" id="scribble" pathLength="1" d="M10 120 C30 20 50 160 70 60 S90 140 100 70 S130 110 140 90 S170 86 190 85" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
-      <p>I start with a rough version, then improve it.</p>
-    </div>
-    <div class="habit">
-      <div class="score">
-        <div><b>236%</b><small>quota in ramp-up</small></div>
-        <div><b>$364K</b><small>revenue sourced</small></div>
-        <div><b>200+</b><small>open mics</small></div>
-      </div>
-      <p>I learn from each loss.<small class="legend">The numbers above came after the losses.</small></p>
-    </div>
-    <div class="habit">
-      <svg viewBox="0 0 200 170" aria-hidden="true"><g><path d="M100 30 A55 55 0 1 1 45 85" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><path d="M45 85 l-10 -14 M45 85 l14 -8" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/></g><text class="inkfill" x="100" y="92" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="18">teach · learn</text></svg>
-      <p>I teach a topic to learn it.</p>
-    </div>
-    <div class="habit">
-      <svg viewBox="0 0 200 170" aria-hidden="true"><rect class="ink" x="60" y="20" width="80" height="140" fill="var(--rule)" stroke-width="2"/><path d="M60 20 L110 36 L110 172 L60 160 Z" fill="var(--accent)"/><circle cx="100" cy="100" r="3" fill="var(--bg)"/><path class="ink" d="M140 160 L190 160" stroke-width="2"/><path d="M142 60 l20 -6 M142 90 l26 0 M142 120 l20 6" stroke="var(--rose)" stroke-width="3" stroke-linecap="round"/></svg>
-      <p>I do not wait for an invitation.</p>
-    </div>
-  </div>
-</section>
-
 </main>
-</div>
 
-<div class="band">
-<div class="wrap">
-<footer id="hello">
+<footer id="contact">
   <div>
-  <h2 class="big">Get in touch</h2>
-  <div class="links">
-    <a href="mailto:archit.sachdeva007@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>archit.sachdeva007@gmail.com</a>
-    <a href="https://www.linkedin.com/in/architsach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.35h-4v-4.74c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.83h-4z"/></svg>LinkedIn</a>
-  </div>
-  </div>
-  <div class="meta">
-    <p class="disclaimer">Views are my own, not those of my employer.</p>
-    <div class="meta-end">
-    <span class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>London, UK</span>
-    <span>Be lucky 🍀</span>
+    <div class="links">
+      <a href="mailto:archit.sachdeva007@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/architsach" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/songsbyarchit" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <p class="note" style="margin-top:8px">Views are my own, not my employer's.</p>
   </div>
+  <span>Last updated: December 2026</span>
 </footer>
-</div>
-</div>
 
-
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const onActivate=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn.call(el,e);}});};
-
-/* TEDx facade */
-onActivate($('#video'),function(){
-  if(this.querySelector('iframe'))return;
-  this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/PDUn3L-Z8ao?autoplay=1&rel=0" title="The Natural Remedy for Loneliness, TEDx" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-});
-
-/* scribble tidies itself as it scrolls into view */
-const scribble=$('#scribble');
-function onScroll(){
-  const r=scribble.getBoundingClientRect();
-  const prog=Math.min(Math.max(1-(r.top/innerHeight),0),1);
-  scribble.style.strokeDasharray=`${prog} 1`;
-}
-window.addEventListener('scroll',onScroll,{passive:true});
-window.addEventListener('resize',onScroll);
-onScroll();
-</script>
 </body>
+
 </html>
