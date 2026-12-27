@@ -287,6 +287,13 @@ window.travelPhotos = {
   {"file": "geneva-7.jpg", "what": "A park in Geneva", "page": "https://commons.wikimedia.org/wiki/File:Geneva_-_park_2.jpg"},
   {"file": "geneva-2.jpg", "what": "Nearby: Villa Diodati, where Byron stayed", "page": "https://commons.wikimedia.org/wiki/File:Villa_diodati_2008.07.27_rg_1.JPG", "near": true}
 ],
+"Toronto": [
+  {"file": "toronto-1.jpg", "what": "The CN Tower", "page": "https://commons.wikimedia.org/wiki/File:CN_Tower,_Toronto,_Canada_(Unsplash_DJ_kOgH5u0o).jpg"},
+  {"file": "toronto-2.jpg", "what": "The skyline after sunset", "page": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_Sunset.jpg"},
+  {"file": "toronto-3.jpg", "what": "Cherry blossom in High Park", "page": "https://commons.wikimedia.org/wiki/File:Cherry_Blossoms_at_High_Park_in_Toronto,_April_30_2026_(36).jpg"},
+  {"file": "toronto-4.jpg", "what": "City Hall", "page": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Rathaus_und_Nathan_Phillips_Square.jpg"},
+  {"file": "toronto-5.jpg", "what": "The Scarborough Bluffs", "page": "https://commons.wikimedia.org/wiki/File:Scarborough_Bluffs_(Unsplash).jpg"}
+],
 "Milan": [
   {"file": "milan-3.jpg", "what": "The Duomo", "page": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5255.jpg"},
   {"file": "milan-6.jpg", "what": "The Naviglio Grande at sunset", "page": "https://commons.wikimedia.org/wiki/File:Milan_Naviglio_Grande_at_sunset_HD_01.jpg"},
