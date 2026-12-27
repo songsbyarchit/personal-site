@@ -71,7 +71,7 @@ window.travelPhotos = {
   {"file": "washington-dc-3.jpg", "what": "The Lincoln Memorial", "page": "https://commons.wikimedia.org/wiki/File:Lincoln_Memorial.jpg"}
 ],
 "Langkawi": [
-  {"file": "langkawi-6.jpg", "what": "Sunset on Cenang beach", "page": "https://commons.wikimedia.org/wiki/File:Pantai_Cenang_sunset,_Langkawi,_Kedah,_Malaysia.JPG"},
+  {"file": "langkawi-6.jpg", "what": "A Langkawi sunset", "page": "https://commons.wikimedia.org/wiki/File:Pantai_Cenang_sunset,_Langkawi,_Kedah,_Malaysia.JPG"},
   {"file": "langkawi-2.jpg", "what": "The Sky Bridge", "page": "https://commons.wikimedia.org/wiki/File:Langkawi_Malaysia_Langkawi-Sky-Bridge-01.jpg"},
   {"file": "langkawi-7.jpg", "what": "The mangrove forest", "page": "https://commons.wikimedia.org/wiki/File:Langkawi_Mangrove_Forest.jpg"},
   {"file": "langkawi-4.jpg", "what": "Oriental Village", "page": "https://commons.wikimedia.org/wiki/File:Oriental_Village_in_Langkawi.JPG"},
