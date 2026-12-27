@@ -131,7 +131,7 @@ main p a:hover { color: var(--accent); }
 
 /* year titles on the travel page */
 .text h2 {
-  margin: 30px 0 6px;
+  margin: 40px 0 8px;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
