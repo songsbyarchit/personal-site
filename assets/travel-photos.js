@@ -29,7 +29,7 @@ window.travelPhotos = {
   {"file": "vienna-5.jpg", "what": "St Stephen's Cathedral", "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Stephansdom_(1).JPG"}
 ],
 "Trento": [
-  {"file": "trento-1.jpg", "what": "The Brenta Dolomites", "page": "https://commons.wikimedia.org/wiki/File:Dolomiti_di_Brenta.jpg", "by": "Markus Bernet", "licence": "CC BY-SA 2.0", "deed": "https://creativecommons.org/licenses/by-sa/2.0/"},
+  {"file": "trento-1.jpg", "what": "Nearby: the Brenta Dolomites", "page": "https://commons.wikimedia.org/wiki/File:Dolomiti_di_Brenta.jpg", "by": "Markus Bernet", "licence": "CC BY-SA 2.0", "deed": "https://creativecommons.org/licenses/by-sa/2.0/", "near": true},
   {"file": "trento-2.jpg", "what": "Trento from above", "page": "https://commons.wikimedia.org/wiki/File:Panorama_di_trento.jpg"},
   {"file": "trento-3.jpg", "what": "Buonconsiglio Castle", "page": "https://commons.wikimedia.org/wiki/File:Castello_Buonconsiglio_Back_Trento_Italy.JPG"},
   {"file": "trento-4.jpg", "what": "Trento Cathedral", "page": "https://commons.wikimedia.org/wiki/File:Trento-cathedral-front.jpg"},
@@ -233,8 +233,8 @@ window.travelPhotos = {
 ],
 "San Diego": [
   {"file": "san-diego-1.jpg", "what": "Torrey Pines", "page": "https://commons.wikimedia.org/wiki/File:Torrey_Pines_State_Reserve.jpg"},
-  {"file": "san-diego-2.jpg", "what": "Potato Chip Rock", "page": "https://commons.wikimedia.org/wiki/File:Potato_Chip_Rock.jpg"},
-  {"file": "san-diego-3.jpg", "what": "Hotel del Coronado", "page": "https://commons.wikimedia.org/wiki/File:Hotel_del_Coronado.jpg"},
+  {"file": "san-diego-2.jpg", "what": "Nearby: Potato Chip Rock", "page": "https://commons.wikimedia.org/wiki/File:Potato_Chip_Rock.jpg", "near": true},
+  {"file": "san-diego-3.jpg", "what": "Nearby: Hotel del Coronado", "page": "https://commons.wikimedia.org/wiki/File:Hotel_del_Coronado.jpg", "near": true},
   {"file": "san-diego-4.jpg", "what": "La Jolla Cove", "page": "https://commons.wikimedia.org/wiki/File:La_Jolla_Cove.jpg"},
   {"file": "san-diego-5.jpg", "what": "Mission San Diego de Alcalá", "page": "https://commons.wikimedia.org/wiki/File:Mission_San_Diego_de_Alcal%C3%A1_-_church.jpg"}
 ],
@@ -268,7 +268,7 @@ window.travelPhotos = {
 ],
 "Geneva": [
   {"file": "geneva-1.jpg", "what": "The UN's Palace of Nations", "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Nations_Geneva_20102014_02.jpg"},
-  {"file": "geneva-2.jpg", "what": "Villa Diodati, where Byron stayed", "page": "https://commons.wikimedia.org/wiki/File:Villa_diodati_2008.07.27_rg_1.JPG"},
+  {"file": "geneva-2.jpg", "what": "Nearby: Villa Diodati, where Byron stayed", "page": "https://commons.wikimedia.org/wiki/File:Villa_diodati_2008.07.27_rg_1.JPG", "near": true},
   {"file": "geneva-3.jpg", "what": "The Jet d'Eau", "page": "https://commons.wikimedia.org/wiki/File:Jet_d'eau_Gen%C3%A8ve.jpg"},
   {"file": "geneva-4.jpg", "what": "St Pierre Cathedral", "page": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_de_la_cath%C3%A9drale_Saint-Pierre_de_Gen%C3%A8ve_2018-12-20.jpg"},
   {"file": "geneva-5.jpg", "what": "The Geneva flag and the cathedral", "page": "https://commons.wikimedia.org/wiki/File:Drapeau_et_cath%C3%A9drale_de_Gen%C3%A8ve.jpg"}
