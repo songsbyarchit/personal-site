@@ -284,7 +284,7 @@ footer .note { margin: 0; }
   border-bottom: 10px solid transparent;
 }
 .video:hover .play { background: rgba(0, 0, 0, .85); }
-.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
 /* photographs */
 .figure { margin: 0; }
