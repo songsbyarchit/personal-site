@@ -113,6 +113,10 @@ main p a {
 
 main p a:hover { color: var(--accent); }
 
+/* one crimson title per page: my name at home, the page title elsewhere */
+.rail .name[aria-current],
+.text h1 { color: var(--accent); }
+
 .text { max-width: 620px; }
 
 .text h1 {
