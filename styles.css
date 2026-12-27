@@ -119,8 +119,28 @@ main p a { color: var(--accent); }
 
 .text .figure { margin: 32px 0; }
 
-/* home: two paragraphs, then two small photographs in one row */
-.home p + p { margin-top: 22px; }
+/* home: two headlines that step down in size, then two small photographs in one row */
+.home h2 {
+  margin: 0 0 20px;
+  font-size: clamp(52px, 6.6vw, 80px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.home .after { margin-top: 56px; }
+
+.home .after h2 { font-size: clamp(36px, 4.2vw, 48px); }
+
+.home .lead {
+  font-size: clamp(21px, 2.1vw, 25px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.home p + p { margin-top: 20px; }
 
 .photos {
   display: grid;
