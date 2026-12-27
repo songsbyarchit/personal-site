@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <title>Travel · Archit Sachdeva</title>
-  <meta name="description" content="How places feel to Archit Sachdeva, and a map of where he has been.">
+  <meta name="description" content="A line about each place Archit Sachdeva has been, and a map.">
   <meta property="og:title" content="Travel · Archit Sachdeva">
-  <meta property="og:description" content="How places feel to Archit Sachdeva, and a map of where he has been.">
+  <meta property="og:description" content="A line about each place Archit Sachdeva has been, and a map.">
   <meta property="og:image" content="https://i.ytimg.com/vi/PDUn3L-Z8ao/hqdefault.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f8f6f1">
@@ -40,10 +40,9 @@
 <main>
   <article class="text">
     <h1>Travel</h1>
-    <p>I am not much of a photographer, so I write a few lines about each place instead: how the morning starts, how loud the street gets at night, what people talk about when they are not at work. The notes are mostly for me.</p>
-    <p class="places">I grew up in <a href="#map" data-place="1">Sheffield</a>, and captained Yorkshire at <a href="/badminton">badminton</a> five times. <a href="#map" data-place="2">London</a> was home until December 2026. Renting there means a lot of landlord chats, so I built <a href="/projects">an agent that books the viewings</a>.</p>
-    <p class="places">I played the Olve junior international in <a href="#map" data-place="3">Edegem</a>, Belgium. <a href="#map" data-place="4">Łódź</a> was for <a href="/tedx">TEDx</a>. The talk was about loneliness and I had no contacts there, so at least I was on theme.</p>
-    <p class="places"><a href="#map" data-place="5">Las Vegas</a> was for AWS re:Invent, from 29 November to 2 December 2026, while I was still at <a href="/grafana">Grafana Labs</a>. Eight days later <a href="#map" data-place="6">Delhi</a> was the way into India. I saw family in <a href="#map" data-place="7">Karnal</a>, and I was in <a href="#map" data-place="8">Beas</a> the same month, which made four places in one December. Tap a place to find it on the map.</p>
+    <p>I am not much of a photographer, so I write a line about each place instead.</p>
+    <p class="places"><a href="#map" data-place="1">Sheffield</a> is where I grew up. <a href="#map" data-place="2">London</a> was home until December 2026. <a href="#map" data-place="3">Edegem</a>, in Belgium, is where I played the Olve junior international. <a href="#map" data-place="4">Łódź</a> means boat city, or strictly speaking just boat, and is where I gave my <a href="/tedx">TEDx talk</a>.</p>
+    <p class="places"><a href="#map" data-place="5">Trento</a>, in Italy, was May 2026. <a href="#map" data-place="6">Málaga</a>, in Spain, was June 2026, and twice before, once with Hugo. <a href="#map" data-place="7">Las Vegas</a> was for AWS re:Invent, from 29 November to 2 December 2026. <a href="#map" data-place="8">Delhi</a> was the way into India on 10 December. <a href="#map" data-place="9">Karnal</a>, in Haryana, north of Delhi, is Sachdeva HQ, and I spent 9 weeks then 7 weeks there in two consecutive winters, 2022 and 2023, thanks to working from home at <a href="/cisco">Cisco</a>. <a href="#map" data-place="10">Beas</a> is in Punjab, on the river it is named after. Tap a place to find it on the map.</p>
     <div id="map"></div>
   </article>
 </main>
@@ -51,7 +50,7 @@
 <script src="/assets/leaflet.js"></script>
 <script>
 (function () {
-  var places = [["Sheffield", "Where I grew up.", 53.3811, -1.4701], ["London", "Home until December 2026.", 51.5074, -0.1278], ["Edegem", "The Olve junior international, badminton.", 51.1566, 4.4453], ["Łódź", "TEDxUniversity of Łódź.", 51.7592, 19.456], ["Las Vegas", "29 November to 2 December 2026, AWS re:Invent.", 36.1699, -115.1398], ["Delhi", "10 December 2026, the way into India.", 28.6139, 77.209], ["Karnal", "December 2026, family.", 29.6857, 76.9905], ["Beas", "December 2026.", 31.5167, 75.2167]];
+  var places = [["Sheffield", "Where I grew up.", 53.3811, -1.4701], ["London", "Home until December 2026.", 51.5074, -0.1278], ["Edegem", "The Olve junior international, badminton.", 51.1566, 4.4453], ["Łódź", "TEDxUniversity of Łódź.", 51.7592, 19.456], ["Trento", "Italy, May 2026.", 46.0679, 11.1211], ["Málaga", "Spain, June 2026.", 36.7213, -4.4214], ["Las Vegas", "29 November to 2 December 2026, AWS re:Invent.", 36.1699, -115.1398], ["Delhi", "10 December 2026, the way into India.", 28.6139, 77.209], ["Karnal", "Sachdeva HQ, in Haryana, north of Delhi.", 29.6857, 76.9905], ["Beas", "Punjab, on the river Beas.", 31.5167, 75.2167]];
   var map = L.map('map', {
     zoomControl: false,
     scrollWheelZoom: false,
