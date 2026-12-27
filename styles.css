@@ -133,6 +133,7 @@ main p a:hover { color: var(--accent); }
 
 /* nice things: a short quote, then who said it */
 .text blockquote { margin: 0; }
+.text p + blockquote,
 .text blockquote + blockquote { margin-top: 26px; }
 
 .text cite {
