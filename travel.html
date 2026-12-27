@@ -277,7 +277,10 @@
     var what = document.createElement('span');
     what.className = s.near ? 'near' : 'what';
     what.textContent = s.what + '. ';
-    credit.append(what, 'Photo: ', out(s.page, s.by), ', ', s.deed ? out(s.deed, s.licence) : s.licence, ', cropped');
+    credit.append(what, 'Photo: ');
+    if (s.by) credit.append(out(s.page, s.by), ', ', s.deed ? out(s.deed, s.licence) : s.licence);
+    else credit.append(out(s.page, 'author and licence on Wikimedia Commons'));
+    credit.append(', cropped');
   }
   function out(url, words) {
     var a = document.createElement('a');
