@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/assets/leaflet.css">
 </head>
 
-<body>
+<body class="travel split">
 
 <header class="rail">
   <a class="name" href="/">Archit Sachdeva</a>
@@ -38,14 +38,32 @@
   <article class="text trip">
     <div class="intro">
     <h1>Travel</h1>
-    <p>I'm not one for taking many photos, nor for posting on the internet, so I write a line about each place here instead. Tap a pin for a couple of words, and tap those for the full line.</p>
+    <p>I'm not one for taking many photos, nor for posting on the internet, so I write a line about each place here instead. Tap a pin for a few words, and tap those for the full line. The empty circles are what's next.</p>
     </div>
     <div class="map-box">
-    <div class="map-card">
-      <p id="card" aria-live="polite">Tap a pin</p>
-      <button id="whole" type="button" hidden>Whole map</button>
-    </div>
-    <div id="map" role="region" aria-label="Map of places"></div>
+      <div class="map-card bare">
+        <div id="slides" role="group" aria-label="Photographs of the place" hidden>
+          <img src="data:," alt="" width="560" height="420">
+          <button type="button" class="prev" aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="next" aria-label="Next photo">&rsaquo;</button>
+          <span id="count"></span>
+        </div>
+        <div id="about">
+          <p id="card" aria-live="polite">Tap a pin</p>
+          <div id="story"></div>
+          <p id="credit"></p>
+        </div>
+        <button id="open" class="tool" type="button">Show map</button>
+        <button id="shut" class="tool" type="button">Close story</button>
+      </div>
+      <div class="map-stage">
+        <div id="map" role="region" aria-label="Map of places"></div>
+        <div class="map-tools">
+          <button id="whole" class="tool" type="button" hidden>Whole map</button>
+          <button id="big" class="tool" type="button">Full screen</button>
+          <button id="small" class="tool" type="button">Minimise</button>
+        </div>
+      </div>
     </div>
     <div class="lines">
     <p class="places">I grew up in <a href="#map" data-place="1">Sheffield</a>. I've been based in <a href="#map" data-place="2">London</a> (in the Shoreditch/Moorgate area) since Sep 2025 and I couldn't be more pleased. Always keen to connect for a coffee, bonus points if we can talk about something not related to moats/AI/the tech bubble. I'm back and forth to Milan too.</p>
@@ -90,116 +108,195 @@
 </main>
 
 <script src="/assets/leaflet.js"></script>
+<script src="/assets/travel-photos.js"></script>
 <script>
 (function () {
-  /* place, year, a couple of words, latitude, longitude; same order as the lines above */
+  var page = document.body;
+  var get = function (id) { return document.getElementById(id); };
+  var box = document.querySelector('.map-box');
+  /* no map to show if its script did not load; the lines still stand on their own */
+  if (!window.L) { box.hidden = true; page.classList.remove('split'); return; }
+
+  /* place, year, a few words, latitude, longitude; same order as the lines above */
   var places = [
-    ["Sheffield", "", "grew up", 53.3811, -1.4701],
-    ["London", "since 2025", "Shoreditch/Moorgate", 51.5074, -0.1278],
-    ["Las Vegas", "2026", "up $60", 36.1699, -115.1398],
-    ["Vienna", "2026", "GrafanaFest", 48.2082, 16.3738],
-    ["Trento", "2026", "teaching English", 46.0679, 11.1211],
-    ["Verona", "2026", "Romeo, Juliet", 45.4384, 10.9916],
-    ["Málaga", "2026", "spiritual event", 36.7213, -4.4214],
-    ["Venice", "2025", "with friends", 45.4408, 12.3155],
-    ["Padua", "2025", "Federico hosting", 45.4064, 11.8768],
-    ["Washington DC", "2025", "Grafana onboarding", 38.9072, -77.0369],
-    ["Langkawi", "2025", "the sunset", 6.35, 99.8],
-    ["Kuala Lumpur", "2025", "remarkable buildings", 3.139, 101.6869],
-    ["Penang", "2025", "went nuts", 5.4141, 100.3288],
-    ["Phuket", "2025", "elephant mud", 7.8804, 98.3923],
-    ["Amsterdam", "2025", "Van Gogh", 52.3676, 4.9041],
-    ["Piana Calzata", "2024", "man cave", 38.0042, 13.9022],
-    ["Łódź", "2024", "TEDx talk", 51.7592, 19.456],
-    ["Warsaw", "2024", "fridge magnets", 52.2297, 21.0122],
-    ["Dublin", "2024", "a wedding", 53.3498, -6.2603],
-    ["Birr", "2024", "Kinnitty Castle", 53.0975, -7.9133],
-    ["Amritsar", "2024", "Golden Temple", 31.634, 74.8723],
-    ["Snowdonia", "2024", "hot tub", 53.0685, -4.0763],
-    ["Conwy", "2024", "same trip", 53.2801, -3.8292],
-    ["Marbella", "2024", "competitive padel", 36.5101, -4.8825],
-    ["York", "2024", "badminton", 53.96, -1.0873],
-    ["Highlands", "2024", "solo drive", 57.12, -4.71],
-    ["Belfast", "2023", "Jordan Peterson", 54.5973, -5.9301],
-    ["Great Langdale", "2023", "tiny motorhome", 54.447, -3.075],
-    ["Karnal", "2022, 2023", "Sachdeva HQ", 29.6857, 76.9905],
-    ["Delhi", "2022 to 2026", "several trips", 28.6139, 77.209],
-    ["Indianapolis", "2022", "family wedding", 39.7684, -86.1581],
-    ["Isle of Man", "2022", "badminton", 54.2361, -4.5481],
-    ["Katowice", "2022", "badminton, Marek", 50.2649, 19.0238],
-    ["San Diego", "2019", "visiting cousins", 32.7157, -117.1611],
-    ["Los Angeles", "2019", "briefly", 34.0522, -118.2437],
-    ["Cornwall", "2019", "with family", 50.4, -4.9],
-    ["Edegem", "2016, 2018", "OLVE badminton", 51.1566, 4.4453],
-    ["Annecy", "2016", "paragliding", 45.8992, 6.1294],
-    ["Geneva", "2016", "same trip", 46.2044, 6.1432]
+    ["Sheffield", "", "grew up here, badminton for Yorkshire", 53.3811, -1.4701],
+    ["London", "since 2025", "Shoreditch/Moorgate, always keen for a coffee", 51.5074, -0.1278],
+    ["Las Vegas", "2026", "AWS re:Invent, poker, up $60", 36.1699, -115.1398],
+    ["Vienna", "2026", "GrafanaFest, insane architecture, work parties", 48.2082, 16.3738],
+    ["Trento", "2026", "Dolomites, teaching English, rapids rafting", 46.0679, 11.1211],
+    ["Verona", "2026", "exploring before the airport, Romeo and Juliet", 45.4384, 10.9916],
+    ["Málaga", "2026", "spiritual event, beach hopping, banana boat", 36.7213, -4.4214],
+    ["Venice", "2025", "August with friends, Padua too, Federico hosting", 45.4408, 12.3155],
+    ["Padua", "2025", "August with friends, Venice too, Federico hosting", 45.4064, 11.8768],
+    ["Washington DC", "2025", "Grafana onboarding, pricey bars, small White House", 38.9072, -77.0369],
+    ["Langkawi", "2025", "Cenang, untouched, one of the best sunsets", 6.35, 99.8],
+    ["Kuala Lumpur", "2025", "hated it at first, found a tribe, remarkable buildings", 3.139, 101.6869],
+    ["Penang", "2025", "same guy from Langkawi, jumped, went nuts", 5.4141, 100.3288],
+    ["Phuket", "2025", "elephant mud bathing, best massage of my life", 7.8804, 98.3923],
+    ["Amsterdam", "2025", "Cisco Live demo booth, Van Gogh, Anne Frank", 52.3676, 4.9041],
+    ["Piana Calzata", "2024", "garden villa, calisthenics, deep chats, man cave", 38.0042, 13.9022],
+    ["Łódź", "2024", "TEDx talk, boat city, cool architecture", 51.7592, 19.456],
+    ["Warsaw", "2024", "time to kill, flâneuring, fridge magnets", 52.2297, 21.0122],
+    ["Dublin", "2024", "a friend's wedding, full circle", 53.3498, -6.2603],
+    ["Birr", "2024", "Kinnitty Castle, a friend's wedding", 53.0975, -7.9133],
+    ["Amritsar", "2024", "Wagah border, Golden Temple, long queues", 31.634, 74.8723],
+    ["Snowdonia", "2024", "hot tub, the Langdale lot, Die With Zero", 53.0685, -4.0763],
+    ["Conwy", "2024", "same trip as Snowdonia, the Langdale lot", 53.2801, -3.8292],
+    ["Marbella", "2024", "Hugo, entrepreneurship chats, too competitive padel", 36.5101, -4.8825],
+    ["York", "2024", "badminton, dozens of times, York RI", 53.96, -1.0873],
+    ["Highlands", "2024", "solo drive, running daily, snow, quick exit", 57.12, -4.71],
+    ["Belfast", "2023", "one night, Jordan Peterson live, wholesome vibes", 54.5973, -5.9301],
+    ["Great Langdale", "2023", "8 friends, tiny motorhome, turns for beds", 54.447, -3.075],
+    ["Karnal", "2022, 2023", "Sachdeva HQ, 9 weeks then 7 weeks", 29.6857, 76.9905],
+    ["Delhi", "2022 to 2026", "two winters, then 2024 and 2026", 28.6139, 77.209],
+    ["Indianapolis", "2022", "August, a cousin's wedding", 39.7684, -86.1581],
+    ["Isle of Man", "2022", "badminton competition, Grace there too", 54.2361, -4.5481],
+    ["Katowice", "2022", "badminton, Marek, drives like Verstappen", 50.2649, 19.0238],
+    ["San Diego", "2019", "cousins, SeaWorld, Potato Chip hike, first Costco", 32.7157, -117.1611],
+    ["Los Angeles", "2019", "Universal Studios, orange tree, vitamin C", 34.0522, -118.2437],
+    ["Cornwall", "2019", "family, Mum's long awaited paddle boarding", 50.4, -4.9],
+    ["Edegem", "2016, 2018", "OLVE, three way tie, Grace's triple gold", 51.1566, 4.4453],
+    ["Annecy", "2016", "paragliding, first trip without my parents", 45.8992, 6.1294],
+    ["Geneva", "2016", "the UN, the Ritz, where Byron stayed", 46.2044, 6.1432]
   ];
-  /* a finger on the map scrolls the page; two fingers move the map */
+  /* what's next: empty circles, no line in the text yet */
+  var next = [
+    ["Milan", "next", "back and forth already", 45.4642, 9.19],
+    ["Iceland", "next", "natural glaciers", 64.9, -18.6],
+    ["Dubai", "next", "see the hype, when it chills geopolitically", 25.2048, 55.2708]
+  ];
+  var been = places.length;
+  places = places.concat(next);
+  var photos = window.travelPhotos || {};
+
+  /* a finger on the half-page map scrolls the page; two fingers move the map */
   var touch = L.Browser.mobile || window.matchMedia('(pointer: coarse)').matches;
-  var map = L.map('map', {
-    zoomControl: true,
-    scrollWheelZoom: false,
-    dragging: !touch,
-    attributionControl: true
-  });
+  var wide = window.matchMedia('(min-width: 700px)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var map = L.map('map', {scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, minZoom: 0.5});
 
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);
 
+  var links = document.querySelectorAll('.lines a[data-place]');
+  var card = get('card'), slides = get('slides'), credit = get('credit'), story = get('story'), whole = get('whole');
   var bounds = L.latLngBounds(places.map(function (p) { return [p[3], p[4]]; }));
-  var room = {padding: [20, 20]};
-  var home;
+  var room = {padding: [22, 22]};
+  var now = -1, shot = 0;
+  function is(state) { return page.classList.contains(state); }
+
   function fit() {
-    home = map.getBoundsZoom(bounds, false, L.point(40, 40));
-    if (whole.hidden) map.fitBounds(bounds, {padding: room.padding, animate: false});
+    if (whole.hidden && !is('mini')) map.fitBounds(bounds, {padding: room.padding, animate: false});
   }
-
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var glide = {behavior: calm ? 'auto' : 'smooth', block: 'start'};
-  var links = document.querySelectorAll('.places a[data-place]');
-  var card = document.getElementById('card');
-  var whole = document.getElementById('whole');
-  var box = document.querySelector('.map-box');
-
   fit();
   map.on('resize', fit);
+  map.on('moveend', function () { whole.hidden = map.getBounds().contains(bounds); });
+  whole.addEventListener('click', function () { map.flyToBounds(bounds, {padding: room.padding, duration: 0.6, animate: !calm}); });
 
   var markers = places.map(function (p, i) {
-    var icon = L.divIcon({className: 'pin', html: '<span></span>', iconSize: [12, 12], iconAnchor: [6, 6]});
+    var icon = L.divIcon({className: i < been ? 'pin' : 'pin next', html: '<span></span>', iconSize: [12, 12], iconAnchor: [6, 6]});
     var m = L.marker([p[3], p[4]], {icon: icon, title: p[0]}).addTo(map);
     var el = m.getElement();
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', p[0]);
+    el.setAttribute('aria-label', i < been ? p[0] : p[0] + ', next');
     m.on('click', function () { show(i); spread(i); });
     m.on('keypress', function (e) {
-      if (e.originalEvent.key === 'Enter') show(i).focus();
+      if (e.originalEvent.key !== 'Enter') return;
+      show(i);
+      var a = card.querySelector('a');
+      if (a) a.focus();
     });
     return m;
   });
 
   /* a pin fills the card; the page stays where it is */
   function show(i) {
-    var p = places[i];
-    var a = document.createElement('a');
-    a.href = '#place-' + (i + 1);
-    [['year', p[1]], ['city', p[0]], ['words', p[2]]].forEach(function (x) {
-      if (!x[1]) return;
-      var span = document.createElement('span');
-      span.className = x[0];
-      span.textContent = x[1];
-      if (a.childNodes.length) a.appendChild(document.createTextNode(' '));
-      a.appendChild(span);
-    });
-    a.addEventListener('click', function (e) { e.preventDefault(); read(i); });
-    card.replaceChildren(a);
+    now = i;
+    shot = 0;
     markers.forEach(function (m, n) {
       m.getElement().classList.toggle('on', n === i);
       m.setZIndexOffset(n === i ? 1000 : 0);
     });
+    if (is('full')) box.classList.add('told');
+    write();
+    slide(0);
+    card.closest('.map-card').scrollTop = 0;
+  }
+
+  function write() {
+    var p = places[now];
+    var toLine = now < been && !is('full');
+    var at = document.createElement(toLine ? 'a' : 'span');
+    if (toLine) {
+      at.href = '#place-' + (now + 1);
+      at.addEventListener('click', function (e) { e.preventDefault(); read(now); });
+    }
+    [['city', p[0]], ['year', p[1]], ['words', p[2]]].forEach(function (x) {
+      if (!x[1]) return;
+      var span = document.createElement('span');
+      span.className = x[0];
+      span.textContent = x[1];
+      if (at.childNodes.length) at.appendChild(document.createTextNode(' '));
+      at.appendChild(span);
+    });
+    card.replaceChildren(at);
+    story.replaceChildren();
+    if (is('full') && now < been) story.appendChild(tell(now));
+  }
+
+  /* the place's own lines, copied from the text; between line breaks only its own part */
+  function tell(i) {
+    var parts = links[i].closest('p').innerHTML.split(/<br>/);
+    var p = document.createElement('p');
+    p.innerHTML = parts.filter(function (h) { return h.indexOf('data-place="' + (i + 1) + '"') > 0; })[0];
+    p.querySelectorAll('a[data-place]').forEach(function (a) {
+      var n = a.dataset.place - 1;
+      a.removeAttribute('id');
+      a.classList.remove('here');
+      a.addEventListener('click', function (e) { e.preventDefault(); show(n); aim(n); });
+    });
+    return p;
+  }
+
+  /* one photograph at a time, fetched when it is asked for */
+  function slide(step) {
+    var set = photos[places[now][0]] || [];
+    slides.hidden = !set.length;
+    slides.parentNode.classList.toggle('bare', !set.length);
+    credit.replaceChildren();
+    if (!set.length) return;
+    shot = (shot + step + set.length) % set.length;
+    var s = set[shot];
+    var img = slides.querySelector('img');
+    img.src = '/images/travel/' + s.file;
+    img.alt = s.what;
+    get('count').textContent = (shot + 1) + '/' + set.length;
+    [].forEach.call(slides.querySelectorAll('button'), function (b) { b.hidden = set.length < 2; });
+    var what = document.createElement('span');
+    what.className = s.near ? 'near' : 'what';
+    what.textContent = s.what + '. ';
+    credit.append(what, 'Photo: ', out(s.page, s.by), ', ', s.deed ? out(s.deed, s.licence) : s.licence, ', cropped');
+  }
+  function out(url, words) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = words;
     return a;
   }
+  slides.querySelector('.prev').addEventListener('click', function () { slide(-1); });
+  slides.querySelector('.next').addEventListener('click', function () { slide(1); });
+  var from = null;
+  slides.addEventListener('touchstart', function (e) { from = e.touches.length === 1 ? e.touches[0] : null; }, {passive: true});
+  slides.addEventListener('touchend', function (e) {
+    if (!from) return;
+    var x = e.changedTouches[0].clientX - from.clientX, y = e.changedTouches[0].clientY - from.clientY;
+    if (Math.abs(x) > 30 && Math.abs(x) > Math.abs(y)) { e.preventDefault(); slide(x < 0 ? 1 : -1); }
+    from = null;
+  });
 
   /* the card goes to the full line */
   function read(i) {
@@ -209,7 +306,16 @@
     var para = links[i].closest('p');
     var depth = links[i].getBoundingClientRect().bottom - para.getBoundingClientRect().top;
     var space = window.innerHeight - parseFloat(getComputedStyle(para).scrollMarginTop);
-    (depth < space ? para : links[i]).scrollIntoView(glide);
+    (depth < space ? para : links[i]).scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'});
+  }
+
+  /* move the map to a place, clear of the story when one is open */
+  function aim(i, zoom, centre) {
+    var size = map.getSize(), off = [0, 0];
+    zoom = zoom || Math.max(map.getZoom(), 6);
+    if (is('full')) off = wide.matches ? [-Math.min(420, size.x / 2) / 2, 0] : [0, size.y / 2 - (size.y * 0.42 + 50) / 2];
+    var c = map.project(centre || markers[i].getLatLng(), zoom).add(off);
+    map.flyTo(map.unproject(c, zoom), zoom, {duration: 0.6, animate: !calm});
   }
 
   /* where pins touch, also zoom in so the ones next to it can be picked */
@@ -222,27 +328,82 @@
       });
     }
     var zoom = map.getZoom();
-    if (clump.length < 2 || zoom >= 12) return;
+    if (clump.length < 2 || zoom >= 12) {
+      /* a pin the story would cover moves out from under it */
+      if (is('full')) aim(i, zoom);
+      return;
+    }
     var b = L.latLngBounds(clump.map(function (n) { return markers[n].getLatLng(); }));
-    var fit = Math.min(map.getBoundsZoom(b, false, L.point(80, 80)), 12);
+    var size = map.getSize();
+    var edge = is('full') ? (wide.matches ? [Math.min(420, size.x / 2) + 80, 80] : [80, size.y * 0.58 + 100]) : [80, 80];
+    var close = Math.min(map.getBoundsZoom(b, false, L.point(edge)), 12);
     /* if the whole clump will not fit any closer, close in on the pin that was tapped */
-    map.flyTo(fit > zoom ? b.getCenter() : markers[i].getLatLng(), Math.max(fit, zoom + 1), {duration: 0.6});
+    aim(i, Math.max(close, zoom + 1), close > zoom ? b.getCenter() : null);
   }
 
-  map.on('zoomend', function () { whole.hidden = map.getZoom() <= home; });
-  whole.addEventListener('click', function () { map.flyToBounds(bounds, {padding: room.padding, duration: 0.6}); });
-
-  /* a place in the text shows on the map, which is normally already in view */
+  /* a place in the text shows on the map. The page never moves, and a minimised map stays minimised. */
   links.forEach(function (a, i) {
     a.id = 'place-' + (i + 1);
     a.addEventListener('click', function (e) {
       e.preventDefault();
       show(i);
-      var at = box.getBoundingClientRect();
-      if (at.top < 0 || at.bottom > window.innerHeight) box.scrollIntoView(glide);
-      map.flyTo(markers[i].getLatLng(), Math.max(map.getZoom(), 6), {duration: 0.6});
+      if (is('mini')) map.setView(markers[i].getLatLng(), Math.max(map.getZoom(), 6), {animate: false});
+      else aim(i);
     });
   });
+
+  /* change the layout and leave the line being read where it is */
+  function keep(change) {
+    var top = wide.matches ? 0 : box.getBoundingClientRect().bottom;
+    var mark = [].filter.call(document.querySelectorAll('.intro > *, .lines > *'), function (el) {
+      return el.getBoundingClientRect().bottom > top + 10;
+    })[0];
+    var was = mark && mark.getBoundingClientRect().top;
+    var atTop = window.scrollY < 5;
+    change();
+    if (mark && !atTop) window.scrollBy({top: mark.getBoundingClientRect().top - was, behavior: 'instant'});
+    map.invalidateSize({animate: false, pan: false});
+    if (now >= 0) write();
+  }
+
+  get('small').addEventListener('click', function () {
+    keep(function () { page.classList.remove('split'); page.classList.add('mini'); });
+    get('open').focus({preventScroll: true});
+  });
+  get('open').addEventListener('click', function () {
+    keep(function () { page.classList.remove('mini'); page.classList.add('split'); });
+    fit();
+    get('small').focus({preventScroll: true});
+  });
+
+  /* full screen: the map fills everything and a pin opens its story */
+  var rest = document.querySelectorAll('.rail, .intro, .lines, footer');
+  var left = 0;
+  function full(on) {
+    if (on === is('full')) return;
+    if (on) left = window.scrollY;
+    page.classList.toggle('full', on);
+    page.classList.toggle('split', !on);
+    box.classList.remove('told');
+    if (!on) window.scrollTo({top: left, behavior: 'instant'});
+    map.invalidateSize({animate: false, pan: false});
+    if (now >= 0) write();
+    rest.forEach(function (el) { el.inert = on; });
+    get('big').textContent = on ? 'Close' : 'Full screen';
+    get('small').hidden = on;
+    map.scrollWheelZoom[on ? 'enable' : 'disable']();
+    map.dragging[on || !touch ? 'enable' : 'disable']();
+    if (on && box.requestFullscreen) box.requestFullscreen().catch(function () {});
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+    fit();
+  }
+  get('big').addEventListener('click', function () { full(!is('full')); });
+  get('shut').addEventListener('click', function () { box.classList.remove('told'); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) full(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') full(false); });
+
+  /* start at home */
+  show(1);
 })();
 </script>
 
