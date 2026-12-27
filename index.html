@@ -229,6 +229,11 @@
       }
     }
 
+    /* Netlify's free-tier badge sits bottom-right and covers the footer's last line on a phone. */
+    @media (max-width: 767px) {
+      footer { padding-bottom: 96px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
