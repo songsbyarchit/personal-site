@@ -131,6 +131,19 @@ main p a:hover { color: var(--accent); }
 
 .text .figure { margin: 32px 0; }
 
+/* nice things: a short quote, then who said it */
+.text blockquote { margin: 0; }
+.text blockquote + blockquote { margin-top: 26px; }
+
+.text cite {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
 /* home: two paragraphs, then two small photographs in one row */
 .home p + p { margin-top: 22px; }
 
