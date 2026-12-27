@@ -105,12 +105,12 @@ window.travelPhotos = {
   {"file": "amsterdam-4.jpg", "what": "The Anne Frank House", "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Anne-Frank-Huis_--_2015_--_7185.jpg"},
   {"file": "amsterdam-5.jpg", "what": "The Rijksmuseum", "page": "https://commons.wikimedia.org/wiki/File:20130420_Amsterdam_05_Rijksmuseum.JPG"}
 ],
-"Piana Calzata": [
-  {"file": "piana-calzata-1.jpg", "what": "Nearby: Campofelice di Roccella", "page": "https://commons.wikimedia.org/wiki/File:Campofelice_di_Roccella_(PA).jpg", "near": true},
-  {"file": "piana-calzata-2.jpg", "what": "Nearby: Cefalù", "page": "https://commons.wikimedia.org/wiki/File:Cefal%C3%B9_(3).jpg", "near": true},
-  {"file": "piana-calzata-3.jpg", "what": "Nearby: Campofelice beach", "page": "https://commons.wikimedia.org/wiki/File:Campofelice_di_Roccella_-_panoramio.jpg", "near": true},
-  {"file": "piana-calzata-4.jpg", "what": "Nearby: Cefalù Cathedral", "page": "https://commons.wikimedia.org/wiki/File:Cefalu_Cathedral_exterior_BW_2012-10-11_12-13-18.jpg", "near": true},
-  {"file": "piana-calzata-5.jpg", "what": "Nearby: the mosaic in Cefalù Cathedral", "page": "https://commons.wikimedia.org/wiki/File:Cefalu_BW_2012-10-11_11-52-28.JPG", "near": true}
+"Santa Flavia, Italy": [
+  {"file": "santa-flavia-1.jpg", "what": "The harbour at Porticello, Santa Flavia", "page": "https://commons.wikimedia.org/wiki/File:Porto_Bagnera_1.jpg", "by": "SilviaPen", "licence": "CC BY-SA 4.0", "deed": "https://creativecommons.org/licenses/by-sa/4.0/"},
+  {"file": "santa-flavia-2.jpg", "what": "Santa Flavia from Solunto", "page": "https://commons.wikimedia.org/wiki/File:Santa_Flavia_from_Solunto.jpg", "by": "Davide Mauro", "licence": "CC BY-SA 4.0", "deed": "https://creativecommons.org/licenses/by-sa/4.0/"},
+  {"file": "santa-flavia-3.jpg", "what": "Capo Zafferano from the sea", "page": "https://commons.wikimedia.org/wiki/File:Capo_Zafferano_1.jpg", "by": "SilviaPen", "licence": "CC BY-SA 4.0", "deed": "https://creativecommons.org/licenses/by-sa/4.0/"},
+  {"file": "santa-flavia-4.jpg", "what": "The red house by Porticello", "page": "https://commons.wikimedia.org/wiki/File:300406_porticello_013.jpg", "by": "Carlo Columba", "licence": "CC BY-SA 2.5 IT", "deed": "https://creativecommons.org/licenses/by-sa/2.5/it/"},
+  {"file": "santa-flavia-5.jpg", "what": "Santa Flavia from an old Greek street in Solunto", "page": "https://commons.wikimedia.org/wiki/File:View_down_ancient_Greek_street_at_the_site_of_Solunto,_Sicily.jpg", "by": "Oxidising", "licence": "CC BY-SA 4.0", "deed": "https://creativecommons.org/licenses/by-sa/4.0/"}
 ],
 "Łódź": [
   {"file": "lodz-1.jpg", "what": "Poznański Palace", "page": "https://commons.wikimedia.org/wiki/File:%C5%81%C3%B3d%C5%BA_-_Pa%C5%82ac_Izraela_Pozna%C5%84skiego.jpg"},
