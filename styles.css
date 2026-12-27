@@ -57,6 +57,9 @@ a:focus-visible {
 
 .rail a { text-decoration: none; }
 
+/* quick presses on the name neither zoom the page nor select the text */
+.rail .name { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
 .rail .name {
   display: inline-block;
   font-size: 20px;
@@ -301,18 +304,6 @@ footer .note { margin: 0; }
 }
 
 .young { max-width: 420px; }
-
-/* the full stop on the books page; the padding gives a thumb something to hit */
-main p a.dot {
-  position: relative;
-  color: var(--accent);
-  text-decoration: none;
-}
-main p a.dot::before {
-  content: '';
-  position: absolute;
-  inset: -4px -20px -4px -4px;
-}
 
 /* travel: the map takes half the page and stays there while the lines scroll.
    Top half on an upright phone, right half on anything wider. */
