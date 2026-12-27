@@ -615,3 +615,25 @@ main #credit { max-width: none; font-size: 11px; line-height: 1.25; color: var(-
 @media (max-width: 699px) {
   .full .told .leaflet-bottom { bottom: 58%; }
 }
+
+/* contact: the friends newsletter box */
+.signup { margin-top: 24px; max-width: 460px; }
+.signup label { display: block; margin-bottom: 6px; font-size: 16px; color: var(--faint); }
+.signup div { display: flex; gap: 10px; }
+.signup input,
+.signup button {
+  height: 46px;
+  font: inherit;
+  font-size: 18px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.signup input { flex: 1; min-width: 0; padding: 0 12px; color: var(--ink); }
+.signup button { flex: none; padding: 0 18px; color: var(--accent); cursor: pointer; }
+.signup button:hover { background: var(--accent); color: var(--paper); }
+.signup input:focus-visible,
+.signup button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.text .signup p { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--faint); }
