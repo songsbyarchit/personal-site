@@ -248,6 +248,44 @@ footer .note { margin: 0; }
   color: var(--body);
 }
 
+/* click-to-play video */
+.video {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+.video img { display: block; width: 100%; height: auto; }
+.video:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.video .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .72);
+}
+.video .play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin: -10px 0 0 -6px;
+  border-left: 16px solid #fff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+.video:hover .play { background: rgba(0, 0, 0, .85); }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
 /* photographs */
 .figure { margin: 0; }
 .figure img {

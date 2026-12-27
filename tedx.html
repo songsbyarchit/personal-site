@@ -54,9 +54,12 @@
       <h2>The talk</h2>
       <div class="prose">
         <p>I spoke at TEDxUniversity of Łódź. The talk is called <a href="https://www.youtube.com/watch?v=PDUn3L-Z8ao" target="_blank" rel="noopener">The Natural Remedy for Loneliness</a>.</p>
-      <figure class="figure" style="margin-top:32px">
-        <img src="/images/tedx.jpg" alt="Archit Sachdeva on stage at TEDxUniversity of Łódź, in front of a screen reading The Natural Remedy for Loneliness" loading="lazy">
-      </figure>
+      <div class="figure" style="margin-top:32px">
+        <button class="video" type="button" data-video="PDUn3L-Z8ao" aria-label="Play The Natural Remedy for Loneliness">
+          <img src="/images/tedx.jpg" alt="Archit Sachdeva on stage at TEDxUniversity of Łódź, in front of a screen reading The Natural Remedy for Loneliness" width="700" height="350">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
       </div>
     </section>
 
@@ -89,6 +92,21 @@
 
   </div>
 </main>
+
+<script>
+document.querySelectorAll('.video').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var id = btn.getAttribute('data-video');
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    frame.title = 'The Natural Remedy for Loneliness';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.setAttribute('loading', 'lazy');
+    btn.replaceWith(frame);
+  });
+});
+</script>
 
 <footer>
   <div>
