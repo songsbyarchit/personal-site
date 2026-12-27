@@ -21,29 +21,38 @@
 
 <body>
 
-<header class="shell top">
-  <nav aria-label="Sections">
-    <a href="/" aria-current="page">home</a>
-    <a href="/work">work</a>
-    <a href="/projects">projects</a>
-    <a href="/tedx">tedx</a>
-    <a href="/badminton">badminton</a>
-    <a href="/music">music</a>
-    <a href="/travel">travel</a>
-    <a href="/contact">contact</a>
+<header class="rail">
+  <a class="name" href="/" aria-current="page">Archit Sachdeva</a>
+  <nav aria-label="Pages">
+    <a href="/work">Work</a>
+    <a href="/projects">Projects</a>
+    <a href="/tedx">TEDx</a>
+    <a href="/music" class="next">Music</a>
+    <a href="/badminton">Badminton</a>
+    <a href="/side-quests">Side quests</a>
+    <a href="/travel">Travel</a>
+    <a href="/contact" class="next">Contact</a>
   </nav>
 </header>
 
-<main class="shell">
-  <div class="column">
+<main class="home">
+  <h1 class="sr-only">Archit Sachdeva</h1>
 
-    <h1>Hey, I'm Archit</h1>
-
-    <div class="intro">
-      <p>I start at <a href="/bending-spoons">Bending Spoons</a> in January 2027, in the Milan office. The company hired 286 people out of 800,000 applicants in 2025. Before that I worked at <a href="https://grafana.com/" target="_blank" rel="noopener">Grafana Labs</a>, where I showed SRE and DevOps teams what their own telemetry could tell them. I gave a <a href="/tedx">TEDx talk</a> in Łódź.</p>
+  <section class="spread">
+    <div>
+      <h2>Work</h2>
+      <p>Hey, I'm Archit. I'm joining <a href="/bending-spoons">Bending Spoons</a> as a founding member of the GTM staff, currently helping Airtable. I learn a new language week by week and I still get plenty wrong. <a href="/grafana">Grafana Labs</a> taught me telemetry. <a href="/cisco">Cisco</a> taught me selling, product, and rooms full of sceptical engineers. I rose from junior solutions engineer to senior product manager there, with an $18m public sector deal and 500 sellers in my biweekly updates along the way.</p>
     </div>
+    <figure class="figure laptop"><img src="/assets/laptop.jpg" alt="Archit Sachdeva in a cream shirt and headset, working on a laptop at a round table" width="1125" height="2000"></figure>
+  </section>
 
-  </div>
+  <section class="spread flip">
+    <div>
+      <h2>After work</h2>
+      <p>I <a href="/music">sing and play guitar</a>. I count 300 open mics and gigs, 500+ hours on stage, two albums on YouTube, and <a href="/badminton">badminton</a> most weeks. <a href="/side-quests">Random side quests</a> keep finding me, and I keep saying yes.</p>
+    </div>
+    <figure class="figure"><img src="/assets/guitar.jpg" alt="Archit Sachdeva smiling and playing an acoustic guitar on a grey corduroy beanbag in the sun" width="694" height="694" loading="lazy"></figure>
+  </section>
 </main>
 
 <footer>
