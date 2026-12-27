@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Travel · Archit Sachdeva</title>
+  <meta name="description" content="How places feel to Archit Sachdeva, and a map of where he has been.">
+  <meta property="og:title" content="Travel · Archit Sachdeva">
+  <meta property="og:description" content="How places feel to Archit Sachdeva, and a map of where he has been.">
+  <meta property="og:image" content="https://i.ytimg.com/vi/PDUn3L-Z8ao/hqdefault.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23fff' font-family='Inter,Helvetica,Arial,sans-serif' font-weight='700'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/leaflet.css">
+</head>
+
+<body class="sub">
+
+<header class="shell top">
+  <nav aria-label="Sections">
+    <a href="/">home</a>
+    <a href="/work">work</a>
+    <a href="/projects">projects</a>
+    <a href="/tedx">tedx</a>
+    <a href="/badminton">badminton</a>
+    <a href="/music">music</a>
+    <a href="/travel" aria-current="page">travel</a>
+    <a href="/contact">contact</a>
+  </nav>
+</header>
+
+<main class="shell">
+  <div class="column">
+
+    <h1>Travel</h1>
+
+    <hr>
+
+    <section class="section">
+      <h2>Why I go</h2>
+      <div class="prose">
+        <p>I am not much of a photographer. What I take from a place is a feeling: how a morning starts, how loud the street gets at night, what people talk about when they are not working.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="section">
+      <h2>What I keep</h2>
+      <div class="prose">
+        <p>I write it down instead. Most of it is for me. A few lines are enough to bring the place back.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="section">
+      <h2>Where I have been</h2>
+      <div class="prose">
+        <p>Seven places so far, in the order they came. Tap a number on the map for the place, or a place for the number.</p>
+      <div id="map" style="margin-top:8px"></div>
+
+      <ul class="places">
+        <li><a href="#" data-place="1"><span class="n">01</span><span class="place">Sheffield</span><span class="note">Where I grew up.</span></a></li>
+        <li><a href="#" data-place="2"><span class="n">02</span><span class="place">London</span><span class="note">Home until December 2026.</span></a></li>
+        <li><a href="#" data-place="3"><span class="n">03</span><span class="place">Łódź</span><span class="note">TEDxUniversity of Łódź.</span></a></li>
+        <li><a href="#" data-place="4"><span class="n">04</span><span class="place">Las Vegas</span><span class="note">29 November to 2 December 2026, AWS re:Invent.</span></a></li>
+        <li><a href="#" data-place="5"><span class="n">05</span><span class="place">Delhi</span><span class="note">10 December 2026, the way into India.</span></a></li>
+        <li><a href="#" data-place="6"><span class="n">06</span><span class="place">Karnal</span><span class="note">December 2026, family.</span></a></li>
+        <li><a href="#" data-place="7"><span class="n">07</span><span class="place">Beas</span><span class="note">December 2026.</span></a></li>
+      </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="/assets/leaflet.js"></script>
+<script>
+(function () {
+  var places = [('Sheffield', 'Where I grew up.', 53.3811, -1.4701), ('London', 'Home until December 2026.', 51.5074, -0.1278), ('Łódź', 'TEDxUniversity of Łódź.', 51.7592, 19.456), ('Las Vegas', '29 November to 2 December 2026, AWS re:Invent.', 36.1699, -115.1398), ('Delhi', '10 December 2026, the way into India.', 28.6139, 77.209), ('Karnal', 'December 2026, family.', 29.6857, 76.9905), ('Beas', 'December 2026.', 31.5167, 75.2167)];
+  var map = L.map('map', {
+    zoomControl: false,
+    scrollWheelZoom: false,
+    dragging: !L.Browser.mobile,
+    attributionControl: true
+  });
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  }).addTo(map);
+
+  var markers = [];
+  places.forEach(function (p, i) {
+    var icon = L.divIcon({
+      className: 'pin',
+      html: '<span>' + (i + 1) + '</span>',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10],
+      popupAnchor: [0, -12]
+    });
+    var m = L.marker([p[2], p[3]], {icon: icon, title: p[0]}).addTo(map);
+    m.bindPopup('<b>' + p[0] + '</b><br>' + p[1]);
+    markers.push(m);
+  });
+
+  var bounds = L.latLngBounds(places.map(function (p) { return [p[2], p[3]]; }));
+  map.fitBounds(bounds, {padding: [28, 28]});
+
+  document.querySelectorAll('.places a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var i = parseInt(a.getAttribute('data-place'), 10) - 1;
+      var m = markers[i];
+      if (!m) return;
+      map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 5), {duration: 0.6});
+      setTimeout(function () { m.openPopup(); }, 650);
+    });
+  });
+})();
+</script>
+
+<footer>
+  <div>
+    <div class="links">
+      <a href="mailto:archit.sachdeva007@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/architsach" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/songsbyarchit" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="note" style="margin-top:8px">Views are my own, not my employer's.</p>
+  </div>
+  <span>Last updated: December 2026</span>
+</footer>
+
+</body>
+
+</html>

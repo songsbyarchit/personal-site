@@ -8,7 +8,7 @@
   <title>Archit Sachdeva</title>
   <meta name="description" content="Archit Sachdeva tells technical stories. Account executive at Bending Spoons from January 2027, previously an observability advocate at Grafana Labs. TEDx speaker, storytelling coach, musician and badminton coach.">
   <meta property="og:title" content="Archit Sachdeva">
-  <meta property="og:description" content="Archit Sachdeva tells technical stories. Account executive at Bending Spoons from January 2027, previously an observability advocate at Grafana Labs.">
+  <meta property="og:description" content="Archit Sachdeva tells technical stories. Account executive at Bending Spoons from January 2027, previously an observability advocate at Grafana Labs. TEDx speaker, storytelling coach, musician and badminton coach.">
   <meta property="og:image" content="https://i.ytimg.com/vi/PDUn3L-Z8ao/hqdefault.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#ffffff">
@@ -16,229 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #000;
-      --body: rgba(0, 0, 0, .75);
-      --faint: rgba(0, 0, 0, .4);
-      --ghost: rgba(0, 0, 0, .3);
-      --hairline: rgba(0, 0, 0, .12);
-      --footline: rgba(0, 0, 0, .1);
-      color-scheme: light;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: #fff;
-      color: var(--ink);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      letter-spacing: -0.01em;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      text-decoration-thickness: 1px;
-    }
-
-    a:hover { text-decoration: none; }
-
-    a:focus-visible {
-      outline: 2px solid #000;
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    ::selection { background: #000; color: #fff; }
-
-    .shell {
-      width: 100%;
-      max-width: 1216px;
-      margin: 0 auto;
-      padding-left: 24px;
-      padding-right: 24px;
-    }
-
-    /* nav */
-    .top { padding-top: 40px; }
-
-    .top nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 32px;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .top nav a {
-      text-decoration: none;
-      color: var(--ghost);
-      transition: color .15s;
-    }
-
-    .top nav a:hover,
-    .top nav a[aria-current="page"] { color: var(--ink); }
-
-    /* page */
-    main {
-      flex: 1;
-      width: 100%;
-      padding-top: 64px;
-    }
-
-    .column { max-width: 100%; }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin: 0;
-    }
-
-    .intro {
-      margin-top: 20px;
-      max-width: 640px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .intro p,
-    .section .prose p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--body);
-    }
-
-    /* numbers */
-    .numbers {
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 32px;
-      max-width: 640px;
-    }
-
-    .numbers .num {
-      font-size: 48px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      font-feature-settings: "tnum" 1, "ss01" 1;
-    }
-
-    .numbers .num small { font-size: .55em; font-weight: 600; }
-
-    .numbers .label {
-      margin-top: 8px;
-      font-size: 14px;
-      line-height: 1.4;
-      color: var(--faint);
-    }
-
-    hr {
-      border: 0;
-      border-top: 1px solid var(--hairline);
-      margin: 64px 0 48px;
-    }
-
-    /* sections */
-    .section {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .section h2 {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin: 0;
-    }
-
-    .section .prose {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-    }
-
-    /* footer */
-    footer {
-      width: 100%;
-      margin-top: 96px;
-      border-top: 1px solid var(--footline);
-      padding: 16px 24px 64px;
-      font-size: 14px;
-      color: var(--faint);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    footer .links { display: flex; gap: 20px; }
-
-    footer .links a {
-      text-decoration: none;
-      transition: color .15s;
-    }
-
-    footer .links a:hover { color: var(--ink); }
-
-    footer .note { margin: 0; }
-
-    @media (min-width: 768px) {
-      .shell,
-      footer { padding-left: 64px; padding-right: 64px; }
-
-      .top { padding-top: 56px; }
-
-      main { padding-top: 96px; }
-
-      .column { max-width: 704px; }
-
-      hr { margin: 64px 0 48px; }
-
-      .section {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 64px;
-        align-items: start;
-      }
-
-      .section .prose { grid-column: span 2; }
-
-      footer {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-    }
-
-    /* Netlify's free-tier badge sits bottom-right and covers the footer's last line on a phone. */
-    @media (max-width: 767px) {
-      footer { padding-bottom: 96px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
@@ -246,10 +24,13 @@
 <header class="shell top">
   <nav aria-label="Sections">
     <a href="/" aria-current="page">home</a>
-    <a href="#work">work</a>
-    <a href="#talk">talk</a>
-    <a href="#projects">projects</a>
-    <a href="#contact">contact</a>
+    <a href="/work">work</a>
+    <a href="/projects">projects</a>
+    <a href="/tedx">tedx</a>
+    <a href="/badminton">badminton</a>
+    <a href="/music">music</a>
+    <a href="/travel">travel</a>
+    <a href="/contact">contact</a>
   </nav>
 </header>
 
@@ -259,20 +40,19 @@
     <h1>Hey, I'm Archit</h1>
 
     <div class="intro">
-      <p>I live in London and I tell technical stories for a living. That means I take something complicated and help the person in front of me understand why it matters.</p>
-      <p>In January 2027 I start at <a href="https://bendingspoons.com/" target="_blank" rel="noopener">Bending Spoons</a> as an account executive, in the Milan office. Before that I was an observability advocate at <a href="https://grafana.com/" target="_blank" rel="noopener">Grafana Labs</a>, working with SRE and DevOps teams across the UK, Ireland and South Africa.</p>
-      <p>I never went to university. I did a degree apprenticeship at <a href="https://www.cisco.com/" target="_blank" rel="noopener">Cisco</a> instead and stayed four years, moving from technical marketing to solutions engineering. My first job before all of that was coaching badminton.</p>
-      <p>The rest of my time goes on a guitar, a badminton court, and a growing pile of small software projects.</p>
+      <p>I live in London and I tell technical stories for a living. At <a href="https://grafana.com/" target="_blank" rel="noopener">Grafana Labs</a> I showed SRE and DevOps teams what their own telemetry could tell them. I gave a <a href="/tedx">TEDx talk</a> in Łódź. In January 2027 I start as an account executive at <a href="/bending-spoons">Bending Spoons</a> in Milan, a company that hired 286 people out of 800,000 applicants in 2025.</p>
     </div>
 
     <div class="numbers">
       <div>
         <div class="num">236<small>%</small></div>
         <div class="label">Sales quota during my ramp-up period</div>
+        <div class="org">Grafana Labs</div>
       </div>
       <div>
         <div class="num"><small>$</small>364<small>K</small></div>
         <div class="label">New revenue that I sourced</div>
+        <div class="org">Grafana Labs</div>
       </div>
       <div>
         <div class="num">200<small>+</small></div>
@@ -284,55 +64,10 @@
       </div>
     </div>
 
-    <hr>
-
-    <section class="section" id="work">
-      <h2>Work</h2>
-      <div class="prose">
-        <p>At Grafana Labs I worked with SRE and DevOps teams who run large systems. My job was to show them what their own telemetry could tell them, in demos, talks and long conversations about dashboards nobody reads.</p>
-        <p>Before that I was at <a href="https://meraki.cisco.com/" target="_blank" rel="noopener">Cisco Meraki</a>, giving demos and sizing networks for schools across the UK and Ireland. At <a href="https://www.webex.com/" target="_blank" rel="noopener">Webex</a> I made video guides that helped teams explain and sell the product. And before that, a degree apprenticeship that got me a First in Digital Technology Solutions and a CCNA.</p>
-        <p>My first job was coaching badminton for <a href="https://www.babolat.com/" target="_blank" rel="noopener">Babolat</a>. I wrote training plans for international players and travelled with them to tournaments.</p>
-      </div>
-    </section>
-
-    <hr>
-
-    <section class="section" id="talk">
-      <h2>Talk</h2>
-      <div class="prose">
-        <p>I run a small consultancy called Speakademy. I help founders and business leaders find the story they already have, then say it without hiding behind slides.</p>
-        <p>I spoke at TEDxUniversity of Łódź. I had no contacts and no introduction, so I sent the organisers a LinkedIn message, then a few more. The talk is called <a href="https://www.youtube.com/watch?v=PDUn3L-Z8ao" target="_blank" rel="noopener">The Natural Remedy for Loneliness</a>.</p>
-        <p>The same skill carries across all of it. A stage, a sales call and a product demo ask for the same thing: one idea, told plainly, to one person at a time.</p>
-      </div>
-    </section>
-
-    <hr>
-
-    <section class="section" id="projects">
-      <h2>Projects</h2>
-      <div class="prose">
-        <p><a href="https://github.com/songsbyarchit/microlearn" target="_blank" rel="noopener">MicroLearn</a> is a WhatsApp bot that teaches a topic in small parts through the day, instead of one long answer. A delay engine spaces the replies, a knowledge graph holds the topics, and a quiz checks what stuck.</p>
-        <p><a href="https://github.com/songsbyarchit/tenably-whatsapp" target="_blank" rel="noopener">Tenably</a> books flat viewings. Renting in London means a dozen landlord chats and no idea who is who, so it checks your calendar and travel time for free slots and sends you an invite to accept.</p>
-        <p><a href="https://github.com/songsbyarchit/reflective-exp" target="_blank" rel="noopener">Reflectify</a> finds the note you half remember. It searches your own writing by meaning, using embeddings, rather than by exact words.</p>
-        <p>I build these to learn the thing properly. Each one started as a rough version I was slightly embarrassed by.</p>
-      </div>
-    </section>
-
-    <hr>
-
-    <section class="section" id="off">
-      <h2>Off the clock</h2>
-      <div class="prose">
-        <p>I play badminton at county level and captained Yorkshire. I have two national medals, and I still coach when someone asks.</p>
-        <p>I sing and play guitar, mostly Hindi music and rather a lot of Passenger. More than 200 open mics so far.</p>
-        <p>I read widely, I travel when I can, and I write things down so I can find them again later.</p>
-      </div>
-    </section>
-
   </div>
 </main>
 
-<footer id="contact">
+<footer>
   <div>
     <div class="links">
       <a href="mailto:archit.sachdeva007@gmail.com">Email</a>
