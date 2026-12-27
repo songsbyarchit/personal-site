@@ -314,14 +314,61 @@ main p a.dot::before {
   inset: -4px -20px -4px -4px;
 }
 
-/* map, with a card on top that says what the tapped pin was */
+/* travel: the map stays put while the lines scroll. Under the title and pinned to the
+   top on phones and tablets, in a column of its own on wide screens. */
+.trip { --map: clamp(150px, 27vh, 270px); }
+@supports (height: 1svh) { .trip { --map: clamp(150px, 27svh, 270px); } }
+
+.map-box {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 28px -24px;
+  background: var(--paper);
+}
+
+.trip .places,
+.trip .places a { scroll-margin-top: calc(var(--map) + 52px + 20px); }
+
+@media (min-width: 768px) {
+  .map-box { margin-left: 0; margin-right: 0; }
+}
+
+/* a phone on its side has no height to spare */
+@media (max-height: 480px) and (max-width: 1119px) {
+  .map-box { position: relative; }
+  .trip .places,
+  .trip .places a { scroll-margin-top: 20px; }
+}
+
+@media (min-width: 1120px) {
+  .trip {
+    --map: clamp(220px, calc(100vh - 72px - 52px - 40px), 460px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    column-gap: 48px;
+    max-width: none;
+  }
+  .trip .intro { margin-bottom: 28px; }
+  .trip .lines { grid-column: 1; }
+  .map-box {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    top: 72px;
+    margin: 0;
+  }
+  .trip .places,
+  .trip .places a { scroll-margin-top: 72px; }
+}
+
+/* the card on top of the map says what the tapped pin was */
 .map-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   height: 52px;
-  margin-top: 28px;
   border: 1px solid var(--hairline);
   border-bottom: 0;
 }
@@ -367,8 +414,7 @@ main p a.dot::before {
 #whole:hover { color: var(--accent); }
 #whole:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 #map {
-  height: 360px;
-  margin: 0 0 28px;
+  height: var(--map);
   border: 1px solid var(--hairline);
   background: rgba(0, 0, 0, .03);
 }
@@ -400,5 +446,8 @@ main p a.dot::before {
 }
 
 @media (max-width: 767px) {
-  #map { height: 300px; }
+  .map-card,
+  #map { border-left: 0; border-right: 0; }
+  #card { padding-left: 24px; }
+  #whole { padding-right: 24px; }
 }

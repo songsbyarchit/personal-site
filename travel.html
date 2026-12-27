@@ -35,14 +35,19 @@
 </header>
 
 <main>
-  <article class="text">
+  <article class="text trip">
+    <div class="intro">
     <h1>Travel</h1>
     <p>I'm not one for taking many photos, nor for posting on the internet, so I write a line about each place here instead. Tap a pin for a couple of words, and tap those for the full line.</p>
+    </div>
+    <div class="map-box">
     <div class="map-card">
       <p id="card" aria-live="polite">Tap a pin</p>
       <button id="whole" type="button" hidden>Whole map</button>
     </div>
     <div id="map" role="region" aria-label="Map of places"></div>
+    </div>
+    <div class="lines">
     <p class="places"><a href="#map" data-place="1">Sheffield</a> is where I grew up.</p>
     <p class="places">I've been based in <a href="#map" data-place="2">London</a> (in the Shoreditch/Moorgate area) since Sep 2025 and I couldn't be more pleased. Always keen to connect for a coffee, bonus points if we can talk about something not related to moats/AI/the tech bubble. I'm back and forth to Milan too.</p>
     <h2>2026</h2>
@@ -86,6 +91,7 @@
     <p class="places"><a href="#map" data-place="37">Edegem</a>, in Belgium, is where I played the OLVE junior international.</p>
     <p class="places"><a href="#map" data-place="38">Annecy</a> was like 2016, with a friend and his mum, my first trip away without my parents, which felt cool. I went paragliding there too.</p>
     <p class="places"><a href="#map" data-place="39">Geneva</a> was the same trip.</p>
+    </div>
   </article>
 </main>
 
@@ -134,10 +140,12 @@
     ["Annecy", "2016", "paragliding", 45.8992, 6.1294],
     ["Geneva", "2016", "same trip", 46.2044, 6.1432]
   ];
+  /* a finger on the map scrolls the page; two fingers move the map */
+  var touch = L.Browser.mobile || window.matchMedia('(pointer: coarse)').matches;
   var map = L.map('map', {
     zoomControl: true,
     scrollWheelZoom: false,
-    dragging: !L.Browser.mobile,
+    dragging: !touch,
     attributionControl: true
   });
 
@@ -147,14 +155,22 @@
   }).addTo(map);
 
   var bounds = L.latLngBounds(places.map(function (p) { return [p[3], p[4]]; }));
-  map.fitBounds(bounds, {padding: [28, 28]});
-  var home = map.getZoom();
+  var room = {padding: [20, 20]};
+  var home;
+  function fit() {
+    home = map.getBoundsZoom(bounds, false, L.point(40, 40));
+    if (whole.hidden) map.fitBounds(bounds, {padding: room.padding, animate: false});
+  }
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var glide = {behavior: calm ? 'auto' : 'smooth', block: 'center'};
+  var glide = {behavior: calm ? 'auto' : 'smooth', block: 'start'};
   var links = document.querySelectorAll('.places a[data-place]');
   var card = document.getElementById('card');
   var whole = document.getElementById('whole');
+  var box = document.querySelector('.map-box');
+
+  fit();
+  map.on('resize', fit);
 
   var markers = places.map(function (p, i) {
     var icon = L.divIcon({className: 'pin', html: '<span></span>', iconSize: [12, 12], iconAnchor: [6, 6]});
@@ -195,7 +211,11 @@
   function read(i) {
     links.forEach(function (a, n) { a.classList.toggle('here', n === i); });
     links[i].focus({preventScroll: true});
-    links[i].scrollIntoView(glide);
+    /* start at the top of the paragraph, unless it is so long that the place would be off the screen */
+    var para = links[i].closest('p');
+    var depth = links[i].getBoundingClientRect().bottom - para.getBoundingClientRect().top;
+    var space = window.innerHeight - parseFloat(getComputedStyle(para).scrollMarginTop);
+    (depth < space ? para : links[i]).scrollIntoView(glide);
   }
 
   /* where pins touch, also zoom in so the ones next to it can be picked */
@@ -216,15 +236,16 @@
   }
 
   map.on('zoomend', function () { whole.hidden = map.getZoom() <= home; });
-  whole.addEventListener('click', function () { map.flyToBounds(bounds, {padding: [28, 28], duration: 0.6}); });
+  whole.addEventListener('click', function () { map.flyToBounds(bounds, {padding: room.padding, duration: 0.6}); });
 
-  /* a place in the text goes back up to the map */
+  /* a place in the text shows on the map, which is normally already in view */
   links.forEach(function (a, i) {
     a.id = 'place-' + (i + 1);
     a.addEventListener('click', function (e) {
       e.preventDefault();
       show(i);
-      document.getElementById('map').scrollIntoView(glide);
+      var at = box.getBoundingClientRect();
+      if (at.top < 0 || at.bottom > window.innerHeight) box.scrollIntoView(glide);
       map.flyTo(markers[i].getLatLng(), Math.max(map.getZoom(), 6), {duration: 0.6});
     });
   });
